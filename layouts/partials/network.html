@@ -9,7 +9,7 @@
   </div>
   <div class="zoom-buttons" role="group" aria-label="{{ i18n "networkGraph" }}">
     <button data-zoom="out" aria-label="{{ if $ko }}축소{{ else }}Zoom out{{ end }}">−</button>
-    <button data-zoom="reset" aria-label="{{ i18n "reset" }}" title="{{ i18n "reset" }}">⟲</button>
+    <button data-zoom="reset" aria-label="{{ i18n "reset" }}" title="{{ if $ko }}초기화 · 애니메이션 다시 보기{{ else }}Reset and replay{{ end }}">⟲</button>
     <button data-zoom="in" aria-label="{{ if $ko }}확대{{ else }}Zoom in{{ end }}">+</button>
   </div>
   <noscript><style>.network{display:none}</style></noscript>

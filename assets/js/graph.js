@@ -44,9 +44,16 @@
       });
     svg.call(zoom).on('dblclick.zoom',null);
     section.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
-      const action=b.dataset.zoom, s=reduce.matches?svg:svg.transition().duration(250);
-      if (action==='reset') s.call(zoom.transform,d3.zoomIdentity);
-      else s.call(zoom.scaleBy,action==='in'?1.3:1/1.3);
+      const action=b.dataset.zoom;
+      svg.interrupt();
+      if (action==='reset') {
+        // Replay the entrance even after the simulation has cooled.
+        emphasize(null);
+        layout(true);
+      } else {
+        const s=reduce.matches?svg:svg.transition().duration(250);
+        s.call(zoom.scaleBy,action==='in'?1.3:1/1.3);
+      }
     });
     function emphasize(d) {
       focus=d;
@@ -79,9 +86,10 @@
         d.fx=d.fy=null;grabbing=false;emphasize(null);
       }));
 
-    function layout(){
+    function layout(replay=false){
       const width = Math.floor(box.clientWidth), height = Math.floor(box.clientHeight);
-      if ((!width||!height)||(width===w && height===h)) return;
+      if ((!width||!height)||(!replay && width===w && height===h)) return;
+      if(replay)started=false;
       w=width;h=height;small=w<560;
       sim?.stop();
       svg.attr('viewBox','0 0 '+w+' '+h).call(zoom.transform,d3.zoomIdentity);
@@ -160,7 +168,7 @@
     };
     document.fonts.ready.then(remeasure);
     document.fonts.addEventListener('loadingdone', remeasure);
-    new ResizeObserver(layout).observe(box);
+    new ResizeObserver(()=>layout()).observe(box);
     reduce.addEventListener('change',()=>{if(reduce.matches) {sim.stop().tick(120);ticked();}});
   }
 })();

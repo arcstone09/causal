@@ -1,6 +1,7 @@
 ---
 title: "Papers and experiments"
 type: slide
+cover: "/causal/vendor/flowlines/22.svg"
 weight: 2
 build:
   render: never

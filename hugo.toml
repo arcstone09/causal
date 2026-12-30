@@ -30,7 +30,9 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
 
 [params.feed]
   flowlines = false             # feed에서 표지 없는 글에 선 무늬 넣기
-  flowlinesLimit = 21
+  flowlinesLimit = 6
+  overrideFlowlinesDir = '/causal/vendor/flowlines/'
+  flowlinesExt = 'svg'
 
 [languages.ko]
   label = '한국어'
@@ -45,12 +47,14 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
   [languages.en.params]
     description = 'Study notes, paper reviews and experiments in causal inference and graphical models.'
 
-# 영어판에만 다른 옵션을 쓰려면 다음 줄에서 앞의 #을 지웁니다.
+# 영어판에만 슬라이드와 카드를 쓰려면 BEGIN과 END 사이 다섯 줄의 맨 앞에서 #을 지웁니다.
+# BEGIN EN PRESET
 # [languages.en.params.home]
 #   disableSlide = false
 #   listStyle = 'feed'
 # [languages.en.params.feed]
 #   flowlines = true
+# END EN PRESET
 
 [params]
   unifiedFooter = true

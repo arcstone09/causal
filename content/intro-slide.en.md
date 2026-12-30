@@ -1,6 +1,7 @@
 ---
 title: "Concepts"
 type: slide
+cover: "/causal/vendor/flowlines/28.svg"
 weight: 1
 build:
   render: never

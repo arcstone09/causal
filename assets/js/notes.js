@@ -18,6 +18,12 @@
   const rows = [...document.querySelectorAll('[data-genre]')];
   const apply = key => {
     if (!filters.some(b => b.dataset.filter === key)) key = 'all';
+    document.querySelectorAll('.languages a').forEach(link => {
+      const next = new URL(link.href);
+      if (key === 'all') next.searchParams.delete('kind');
+      else next.searchParams.set('kind', key);
+      link.href = next.href;
+    });
     filters.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === key));
     rows.forEach(row => row.hidden = key !== 'all' && key !== row.dataset.genre);
     document.querySelectorAll('.month').forEach(group => {
