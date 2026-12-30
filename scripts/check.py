@@ -11,8 +11,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
 assert (root / "index.html").is_file(), "Build the site before running this check"
 landing = (root / "index.html").read_text(encoding="utf-8")
-match = re.search(r'https?://[^<" >]+/ko/', landing)
-assert match, "Expected a redirect to the Korean home page"
+match = re.search(r'https?://[^<" >]+/(?:ko|en)/', landing)
+assert match, "Expected a redirect to the English or Korean home page"
 base = match[0][:-3]
 prefix = urlsplit(base)
 errors = set()

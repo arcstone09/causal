@@ -157,7 +157,7 @@ def preview(args):
                 stop("미리보기 서버가 응답하지 않습니다.")
             print(url + "ko/\n" + url + "en/", flush=True)
             if not args.no_open and sys.platform == "darwin":
-                subprocess.run(["open", url + "ko/"], check=True)
+                subprocess.run(["open", url], check=True)
             proc.wait()
         except KeyboardInterrupt:
             print("미리보기를 종료합니다.")
@@ -203,7 +203,8 @@ def choices():
         files.extend(attachments(path, head + "\n" + body))
         if files:
             pending.append((path, files))
-    for name in ["hugo.toml", "content/_index.*.md", "content/about.*.md",
+    for name in ["hugo.toml", "scripts/check.py", "scripts/notes.py",
+                 "content/_index.*.md", "content/about.*.md",
                  "content/*-slide.*.md", "content/post/_index.*.md"]:
         for path in sorted(ROOT.glob(name)):
             if path.is_file() and changed(path):
@@ -225,7 +226,7 @@ def verify_snapshot(paths, selected_articles):
         tree = git("write-tree", env=env, stdout=subprocess.PIPE, text=True).stdout.strip()
         env = dict(os.environ, HUGO_CACHEDIR=str(ROOT / ".local" / "cache"), HUGO_ENVIRONMENT="production")
         subprocess.run([ROOT / ".local/bin/hugo", "--minify"], cwd=project, env=env, check=True)
-        subprocess.run([sys.executable, ROOT / "scripts/check.py", "public"], cwd=project, check=True)
+        subprocess.run([sys.executable, project / "scripts/check.py", "public"], cwd=project, check=True)
         for path in selected_articles:
             lang = path.name.split(".")[1]
             page = project / "public" / lang / "post" / path.parent.name / "index.html"

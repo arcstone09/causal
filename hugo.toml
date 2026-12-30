@@ -1,7 +1,7 @@
 baseURL = 'https://arcstone09.github.io/causal/'
 title = 'Causal Notes'
 theme = 'hugo-brewm'
-defaultContentLanguage = 'ko'
+defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = true
 timeZone = 'Asia/Seoul'
 enableRobotsTXT = true
@@ -26,7 +26,7 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
 [[module.mounts]]
   source = 'examples'
   target = 'content'
-  files = ['**']
+  files = ['! **']
 
 [params.feed]
   flowlines = false             # feed에서 표지 없는 글에 선 무늬 넣기
