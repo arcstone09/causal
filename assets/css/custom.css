@@ -34,13 +34,23 @@ body>.journal-nav{align-items:center;display:flex;justify-content:space-between;
 .journal-nav #logo, .journal-nav #logo * { height: auto }
 .journal-nav #logo { margin: 0; flex: none }
 .journal-nav #logo a { color: var(--fg); --anm: none }
+/* Reuse Brewm's dash animation, with a readable fill when motion is reduced. */
 .journal-nav #logo .wordmark {
-  font: 400 2.55rem/1 var(--rm);
-  letter-spacing: -.035em;
-  text-transform: none;
-  white-space: nowrap;
+  font-size: 2.55rem;
+  height: 1.25em;
+  overflow: visible;
 }
-.wordmark i { padding-inline: .015em .045em }
+.journal-nav #logo #logotype__text {
+  font: 400 1em var(--rm);
+  letter-spacing: .07em;
+  text-transform: none;
+  fill: var(--fg);
+  stroke: color-mix(in srgb, var(--fg) 76%, var(--bg));
+  stroke-width: .9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal-nav #logo #logotype__text { stroke: none }
+}
 .journal-tools {
   display: flex;
   align-items: center;

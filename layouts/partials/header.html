@@ -42,7 +42,10 @@
                 <img id="logomark" {{ with $logoMark }}src="{{ . }}"{{ end }} alt="{{ $siteTitle }}" />
             {{- end }}
             {{- if or $logoType (not (or $logoMark $logoInlineCSS)) }}
-                <span class="wordmark">{{ if eq $siteTitle "do(x)" }}do(<i>x</i>){{ else }}{{ $siteTitle }}{{ end }}</span>
+                <svg id="logotype" class="wordmark" xmlns="http://www.w3.org/2000/svg"
+                     width="94" height="44" aria-hidden="true" focusable="false">
+                    <text id="logotype__text" x="0" y="69%">{{ if eq $siteTitle "do(x)" }}do(<tspan font-style="italic" dx=".02em">x</tspan><tspan dx=".035em">)</tspan>{{ else }}{{ $siteTitle }}{{ end }}</text>
+                </svg>
             {{- end }}
         </a>
         <hr class="hide"/>
