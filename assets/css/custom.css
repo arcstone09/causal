@@ -213,3 +213,60 @@ body:has(>aside.has-crsl) .subject-column{margin-top:2rem}
  .journal-tools{gap:1rem}
  .journal-tools>a{font-size:1rem;letter-spacing:0}
 }
+
+/* Inline emphasis and research notes in Markdown articles. */
+#content mark {
+  color: inherit;
+  background: color-mix(in srgb, #ffd447 38%, var(--bg));
+  padding: .05em .12em;
+  border-radius: .11em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#content mark::before { content: none }
+#content .text-ink { color: var(--ink) }
+body[data-scheme=dark] #content .text-ink { color: color-mix(in srgb, var(--ink) 55%, var(--fg)) }
+@media (prefers-color-scheme:dark) {
+  body:not([data-scheme]) #content .text-ink { color: color-mix(in srgb, var(--ink) 55%, var(--fg)) }
+}
+.statement-definition { --tone: #008c80 }
+.statement-theorem    { --tone: #3976cb }
+.statement-proof      { --tone: #8760bb }
+.statement-remark     { --tone: #c17a18 }
+.statement-example    { --tone: #c34d62 }
+#main-article #content .statement {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.45em 0;
+  padding: .95em clamp(1em, 3vw, 1.45em) 1.05em;
+  border: 1px solid color-mix(in srgb, var(--tone) 21%, var(--bg));
+  border-inline-start: 3px solid var(--tone);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tone) 5%, var(--bg));
+  overflow-wrap: anywhere;
+}
+.statement-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .12em .75em;
+  line-height: 1.4;
+  margin-bottom: .42em;
+  break-after: avoid;
+}
+.statement-heading > strong {
+  color: color-mix(in srgb, var(--tone) 62%, var(--fg));
+  font: 650 .96em/1.4 var(--sf);
+  letter-spacing: -.015em;
+}
+.statement-title { font-weight: 600; line-height: 1.45 }
+:lang(ko) .statement-title { font: 600 .96em/1.45 var(--sf) }
+#main-article #content .statement-body > * { margin-block: .65em }
+#main-article #content .statement-body > :first-child { margin-top: 0 }
+#main-article #content .statement-body > :last-child { margin-bottom: 0 }
+.statement-body > p:empty { display: none }
+#content .statement-body .equation mjx-container[display=true] { margin: .55em auto }
+@media print {
+  #content .statement { break-inside: avoid }
+  #content mark { text-decoration: underline }
+}

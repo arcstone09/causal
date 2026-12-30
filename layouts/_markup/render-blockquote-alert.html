@@ -1,0 +1,13 @@
+{{- /* Ordinary Markdown quotes keep Brewm's native styling. */ -}}
+{{- $labels := dict "definition" "Definition" "theorem" "Theorem" "proof" "Proof" "remark" "Remark" "example" "Example" -}}
+{{- with index $labels .AlertType -}}
+<div class="statement statement-{{ $.AlertType }}" role="note" aria-labelledby="statement-{{ $.Ordinal }}">
+  <div class="statement-heading" id="statement-{{ $.Ordinal }}">
+    <strong lang="en">{{ . }}</strong>
+    {{- with $.AlertTitle }}<span class="statement-title">{{ . }}</span>{{ end -}}
+  </div>
+  <div class="statement-body">{{ $.Text }}</div>
+</div>
+{{- else -}}
+<blockquote><strong>{{ .AlertType | humanize }}</strong>{{ with .AlertTitle }} · {{ . }}{{ end }}{{ .Text }}</blockquote>
+{{- end -}}

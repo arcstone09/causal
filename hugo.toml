@@ -89,11 +89,13 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
   [params.search]
     enable = false
 
+[markup.goldmark.extensions.extras.mark]
+  enable = true
 [markup.goldmark.extensions.passthrough]
   enable = true
   [markup.goldmark.extensions.passthrough.delimiters]
     block = [['\[', '\]'], ['$$', '$$']]
-    inline = [['\(', '\)'], ['$', '$']]
+    inline = [['\(', '\)'], ['$', '$'], ['<span style=', '</span>']]
 [markup.tableOfContents]
   startLevel = 2
   endLevel = 3

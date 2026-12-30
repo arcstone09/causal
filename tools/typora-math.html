@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>수식 모음 · Typora</title>
+<title>수식과 글 서식 · Typora</title>
 <!-- KaTeX license
 The MIT License (MIT)
 
@@ -46,24 +46,52 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 @media(max-width:1040px){.wrap{padding:0 28px}main{gap:22px;grid-template-columns:minmax(0,1fr) 309px}nav{gap:15px}.grid{gap:10px}.item{padding:10px 11px;min-height:110px}aside{padding:17px}.top{font-size:12px}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:14px}nav button{font-size:14px}.wrap{padding:0 22px}header p{max-width:420px}.search{width:190px}}
 @media(max-width:735px){header{padding:23px 0 16px;display:block}header p{font-size:13px;max-width:100%}.search{margin-top:14px;width:100%}main{grid-template-columns:1fr;padding:16px 0 24px;gap:22px}.wrap{padding:0 17px}h1{font-size:24px}h1 i{font-size:30px}h1 small{font-size:18px}nav{margin-bottom:12px;gap:16px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}nav button{flex:none;white-space:nowrap;padding-bottom:9px}.grid{gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(142px,46%),1fr))}.item{min-height:102px;padding:10px}.eq{min-height:59px}.top{font-size:12px}.top svg{width:14px}aside{position:static;scroll-margin-top:10px}#jump{display:block;margin:15px 0 0;text-align:right;font-size:14px}footer{display:block}footer p{margin-top:15px}#status{font-size:13px;bottom:13px}.fields input{font-size:16px}}
+[hidden]{display:none!important}
+.sample{display:flex;align-items:center;justify-content:center;flex:1;min-height:62px;font-size:17px;font-weight:620}
+.sample-box,.preview-box{display:block;border-left:3px solid var(--tone);padding:9px 12px;background:color-mix(in srgb,var(--tone) 6%,var(--bg));width:100%;overflow-wrap:anywhere}
+.sample-box{font-size:15px;color:var(--tone)}
+.sample-ink{color:var(--tone)}
+.sample-mark{background:#ffeaaf;color:#222521;padding:0 .18em;border-radius:2px}
+.preview.is-format{padding:12px;overflow:auto;max-height:250px;line-height:1.6;font-size:16px;justify-content:safe center;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview-box{align-self:flex-start;min-height:75px;font-size:14px}
+.preview-box b{color:var(--tone);display:inline-block;margin-right:.65em}
+.preview-box p{margin:.42em 0 0}
+.preview-box .katex-display{margin:.3em 0;overflow-x:auto}
+.fields.is-format{grid-template-columns:1fr;margin-bottom:14px}
+.fields.is-format input,.fields.is-format textarea{font-family:inherit}
+.fields.is-format textarea{margin:4px 0 0;border-radius:4px;background:var(--bg);border:1px solid var(--line);display:block;width:100%;padding:8px;color:var(--ink);font-size:14px;resize:vertical}
+.fields .swatch{display:flex;gap:8px}
+.fields input[type=color]{flex:0 0 46px;height:37px;padding:2px;cursor:pointer}
+@media(prefers-color-scheme:dark){
+  .sample-ink,.sample-box,.preview-box b{color:color-mix(in srgb,var(--tone) 55%,#f9f9f9)}
+  .sample-mark{background:#6b5b26;color:var(--ink)}
+}
+@media(max-width:940px){nav{column-gap:12px}nav button{font-size:13px}}
+@media(max-width:735px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  nav button{margin:0}
+  .sample-box{font-size:14px;padding:7px}
+  .fields.is-format input,.fields.is-format textarea{font-size:16px}
+}
+@media(max-width:380px){h1 small{display:none}}
 </style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3.5A1.5 1.5 0 0 1 2 14.5v-11A1.5 1.5 0 0 1 3.5 2h11A1.5 1.5 0 0 1 16 3.5V4"/></symbol></svg>
 <div class="wrap">
 <header>
-<div><h1><i aria-hidden="true">∫</i>수식 모음 <small>for Typora</small></h1>
-<p>수식을 클릭하면 바로 복사됩니다. 기호를 바꾸려면 편집란을 사용하세요.</p></div>
-<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg><input id="search" type="search" placeholder="수식 검색  ·  기댓값, do…" aria-label="수식 검색" autocomplete="off"></label>
-<a id="jump" href="#edit">선택한 수식 편집 ↓</a>
+<div><h1><i aria-hidden="true">∫</i>수식과 글 서식 <small>for Typora</small></h1>
+<p>카드를 누르면 바로 복사됩니다. 문구나 색을 바꾼 뒤 다시 복사할 수도 있습니다.</p></div>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg><input id="search" type="search" placeholder="검색  ·  기댓값, 형광펜, 정리…" aria-label="수식과 서식 검색" autocomplete="off"></label>
+<a id="jump" href="#edit">선택한 항목 편집 ↓</a>
 </header>
 <main>
-<section aria-label="수식 목록">
-<nav aria-label="수식 분야" id="nav"></nav>
+<section aria-label="수식과 서식 목록">
+<nav aria-label="분야" id="nav"></nav>
 <p class="result" id="result" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
 </section>
-<aside id="edit" aria-label="수식 편집">
+<aside id="edit" aria-label="수식과 서식 편집">
 <div class="asidehead"><h2 id="name"></h2><button class="link" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 8"/></svg>초기화</button></div>
 <div class="preview" id="preview"></div>
 <div class="fields" id="fields"></div>
@@ -79,7 +107,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const groups=['자주 쓰는 식','기본·미적분','확률·통계','인과추론','행렬·기호'];
+const groups=['자주 쓰는 식','기본·미적분','확률·통계','인과추론','행렬·기호','글 서식'];
 const data=String.raw`분수|\frac{@1}{@2}|분자:a,분모:b|fraction frac 나누기
 정적분|\int_{@1}^{@2} @3\,\mathrm{d}@4|하한:a,상한:b,함수:f(x),변수:x|integral int
 합|\sum_{@1}^{@2} @3|시작:i=1,끝:n,항:x_i|sum sigma 시그마 총합
@@ -133,10 +161,99 @@ const formulas=data.split('\n').map((line,id)=>{
  return {name,pattern,words,id,fields:fs.split(',').map(f=>f.split(':')),group:1+Math.floor(id/12)};
 });
 const frequent=[0,1,12,13,24,25,15,14,26,2,36,38].map(i=>formulas[i]);
+const inks=[
+  ['청록색','#087267','조건부 독립'],['파란색','#215eb0','관측 변수'],
+  ['보라색','#7444a1','잠재 변수'],['주황색','#96520d','주의할 점'],['빨간색','#b13849','교란 변수']
+];
+const boxes=[
+  ['정의','Definition','조건부 독립','$Z$를 알 때 $X$와 $Y$가 독립이면 두 변수는 $Z$가 주어졌을 때 조건부 독립이다.'],
+  ['정리','Theorem','대칭성','$X \\perp Y \\mid Z$이면 $Y \\perp X \\mid Z$이다.'],
+  ['증명','Proof','','정의에서 두 인수의 순서를 바꾸면 결론을 얻는다.'],
+  ['비고','Remark','','주변 독립이 조건부 독립을 보장하지는 않는다.'],
+  ['예시','Example','동전 두 개','두 동전의 앞면 여부를 $X,Y$라 하자. 합이 1이면 $Y=1-X$이다.'],
+  ['수식이 있는 정의','Definition','조건부 독립','이산 확률변수의 경우 모든 $x,y$와 $p(z)>0$인 모든 $z$에 대해 다음이 성립한다.\n\n$$\np(x,y\\mid z)=p(x\\mid z)\\,p(y\\mid z).\n$$']
+];
+const snippets=[
+  {format:'mark',name:'형광펜',body:'핵심 개념',words:'강조 highlight mark'},
+  ...inks.map(([name,color,body])=>({format:'ink',name,color,body,words:'글자색 본문 색상 color '+color})),
+  ...boxes.map(([name,kind,title,body],i)=>({format:'box',name,kind,title,body,color:inks[i%5][1],words:'박스 '+kind+' '+title}))
+].map((item,i)=>({...item,group:5,id:formulas.length+i}));
+const allItems=formulas.concat(snippets);
 let current=frequent[4], mode='inline', category=0, timer;
 const copyIcon='<svg aria-hidden="true"><use href="#icon"/></svg>';
 function fill(f,vs){return f.pattern.replace(/@(\d+)/g,(_,n)=>vs[n-1])}
-function example(f){return fill(f,f.fields.map(([,v])=>v))}
+function example(f){return f.format?f.body:fill(f,f.fields.map(([,v])=>v))}
+function sample(parent,f,body,title,color){
+  const s=document.createElement('span');
+  s.className=f.format==='box'&&parent===$('preview')?'preview-box':'sample-'+f.format;
+  if(color)s.style.setProperty('--tone',color);
+  if(s.className==='preview-box'){
+    const label=document.createElement('b'),p=document.createElement('p');
+    label.textContent=f.kind;
+    s.append(label,title,p);
+    // Render only delimited TeX. Author input stays text, including any HTML.
+    for(const piece of body.split(/(\$\$[\s\S]+?\$\$|\$[^\n$]+\$)/g)){
+      const n=piece.startsWith('$$')?2:1;
+      if(piece.length>2*n&&piece.startsWith('$')&&piece.endsWith('$')){
+        const eq=document.createElement('span');
+        katex.render(piece.slice(n,-n),eq,{displayMode:n===2,trust:false,throwOnError:false,maxExpand:250,maxSize:10});
+        p.append(eq);
+      }else p.append(piece);
+    }
+  }else s.textContent=f.kind||body;
+  parent.replaceChildren(s);
+}
+function formatFields(f){
+  function add(label,tag,id,value){
+    const l=document.createElement('label'),field=document.createElement(tag);
+    l.textContent=label;field.id=id;field.value=value;field.autocomplete='off';
+    field.addEventListener('input',update);
+    if(tag==='input'){
+      field.addEventListener('focus',()=>field.select());
+      field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();copy()}});
+    }
+    l.append(field);$('fields').append(l);
+    return field;
+  }
+  if(f.format==='box'){
+    add('제목 (선택)','input','box-title',f.title);
+    add('본문 · 줄 앞의 > 기호는 자동으로 붙습니다','textarea','phrase',f.body).rows=5;
+  }else{
+    add('강조할 문구','input','phrase',f.body);
+    if(f.format==='ink'){
+      const hex=add('글자색 · 색상표 또는 6자리 코드','input','hex',f.color);
+      const row=document.createElement('div'),picker=document.createElement('input');
+      row.className='swatch';picker.type='color';picker.value=f.color;
+      picker.id='picker';picker.setAttribute('aria-label','색상표 열기');
+      hex.maxLength=7;hex.parentNode.htmlFor='hex';
+      hex.parentNode.after(row);row.append(picker,hex);
+      picker.oninput=()=>{hex.value=picker.value;update()};
+    }
+  }
+}
+function updateFormat(f){
+  const body=$('phrase').value.trim(),title=$('box-title')?.value.trim()||'';
+  let color=f.color,code='',hint='',err='';
+  if(f.format==='box'){
+    code='> [!'+f.kind+']'+(title?' '+title:'')+'\n'+body.split('\n').map(line=>line?'> '+line:'>').join('\n');
+    hint='빈 줄에 붙여 넣고 박스 앞뒤에 빈 줄을 두세요. Typora에서는 인용문으로 보일 수 있습니다. 최종 디자인은 미리보기.command에서 확인하세요.';
+  }else if(f.format==='ink'){
+    color=$('hex').value.trim();
+    if(!/^#[0-9a-f]{6}$/i.test(color))err='예시처럼 색 코드를 입력하세요.  #215eb0';
+    else $('picker').value=color;
+    code='<span style="color:'+color+'">'+body+'</span>';
+    hint='문장 안에 붙여 넣으세요. 블로그 다크 모드에서는 선택한 색이 조금 밝아집니다.';
+  }else{
+    code='=='+body+'==';
+    hint='Typora 설정의 Markdown에서 형광펜(Highlight)을 켜면 편집 중에도 보입니다.';
+  }
+  if(!body)err='문구를 입력하세요.';
+  if(err)$('preview').textContent=err;
+  else sample($('preview'),f,body,title,color);
+  $('copy').disabled=!!err;
+  $('code').value=err?'':code;
+  $('hint').textContent=hint;
+}
 function typeset(node,s){katex.render(s,node,{throwOnError:true,displayMode:true,strict:'error',trust:false,maxSize:10,maxExpand:250})}
 function fit(){
   document.querySelectorAll('.eq').forEach(eq=>{
@@ -151,17 +268,20 @@ function textKey(v){return v.normalize('NFKC').toLowerCase().replace(/\s+/g,'')}
 function draw(){
   const q=textKey($('search').value);
   for(const [i,el] of [...$('nav').children].entries())el.setAttribute('aria-pressed',String(!q&&i===category));
-  const list=q?formulas.filter(f=>textKey([f.name,f.words,example(f),groups[f.group]].join(' ')).includes(q)):category===0?frequent:formulas.filter(f=>f.group===category);
+  const list=q?allItems.filter(f=>textKey([f.name,f.words,example(f),groups[f.group]].join(' ')).includes(q)):category===0?frequent:allItems.filter(f=>f.group===category);
   $('result').classList.toggle('on',!!q);
-  $('result').textContent=list.length?'검색 결과 '+list.length+'개':'일치하는 수식이 없습니다. 다른 단어로 찾아보세요.';
+  $('result').textContent=list.length?'검색 결과 '+list.length+'개':'일치하는 항목이 없습니다. 다른 단어로 찾아보세요.';
   $('grid').replaceChildren();
   for(const f of list){
     const b=document.createElement('button');
     b.className='item';b.dataset.id=f.id;
-    b.setAttribute('aria-label',f.name+' 복사 및 편집');
+    b.setAttribute('aria-label',f.name+(f.kind?' '+f.kind:'')+' 복사 및 편집');
     b.setAttribute('aria-pressed',String(f.id===current.id));
     b.innerHTML='<span class="top"><span>'+f.name+'</span>'+copyIcon+'</span><span class="eq"></span>';
-    typeset(b.lastElementChild,example(f));
+    if(f.format){
+      b.lastElementChild.className='sample';
+      sample(b.lastElementChild,f,f.body,'',f.color);
+    }else typeset(b.lastElementChild,example(f));
     b.addEventListener('click',()=>{select(f);copy()});
     $('grid').appendChild(b);
   }
@@ -172,6 +292,11 @@ function select(f){
   for(const b of $('grid').children)b.setAttribute('aria-pressed',String(Number(b.dataset.id)===f.id));
   $('name').textContent=f.name;
   $('fields').replaceChildren();
+  $('fields').classList.toggle('is-format',!!f.format);
+  $('preview').classList.toggle('is-format',!!f.format);
+  $('modes').hidden=!!f.format;
+  $('copy').lastChild.textContent=f.format?'서식 복사':'수식 복사';
+  if(f.format){formatFields(f);update();return}
   for(const [label,value] of f.fields){
     const l=document.createElement('label'),i=document.createElement('input');
     i.type='text';i.autocomplete='off';i.spellcheck=false;i.maxLength=200;i.value=value;
@@ -184,6 +309,7 @@ function select(f){
   update();
 }
 function update(){
+  if(current.format){updateFormat(current);return}
   const vs=[...$('fields').querySelectorAll('input')].map(el=>el.value.trim());
   const s=fill(current,vs);
   $('code').value=mode==='block'?'$$\n'+s+'\n$$':mode==='inline'?'$'+s+'$':s;
@@ -220,7 +346,11 @@ async function copy(){
 }
 for(const [idx,name] of groups.entries()){
   const b=document.createElement('button');b.textContent=name;
-  b.addEventListener('click',()=>{category=idx;$('search').value='';draw()});
+  b.addEventListener('click',()=>{
+    category=idx;$('search').value='';draw();
+    if(idx===5&&!current.format)select(snippets[0]);
+    else if(idx!==5&&current.format)select(idx===0?frequent[4]:formulas.find(f=>f.group===idx));
+  });
   $('nav').appendChild(b);
 }
 $('search').addEventListener('input',draw);

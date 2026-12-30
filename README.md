@@ -57,6 +57,22 @@ typora-copy-images-to: ./images
 
 Typora에서 인라인 수식이 일반 문자처럼 보이면 [Typora 설정 → Markdown → 수식 → Inline Math](https://support.typora.io/Math/)를 켭니다. 사이트의 수식은 MathJax가 처리합니다. 긴 식은 수식 영역 안에서 좌우로 움직여 읽을 수 있습니다.
 
+### 형광펜, 글자색, 정의와 증명 박스
+
+[글 서식 예제](글%20서식%20예제.md)를 Typora로 열어 복사하거나 [수식 팔레트](tools/typora-math.html)에서 **글 서식**을 누릅니다. 카드를 누르면 예문이 복사됩니다. 편집칸에서 문구와 색상, 박스 제목 등을 바꾼 뒤 **서식 복사**를 눌러도 됩니다. 박스는 빈 줄에 붙여 넣고 **미리보기.command**에서 확인합니다.
+
+```markdown
+==핵심 개념==과 <span style="color:#215eb0">관측 변수</span>
+
+> [!Definition] 조건부 독립
+> 정의를 여기에 적습니다.
+
+> [!Proof]
+> 증명을 여기에 적습니다.
+```
+
+박스 종류는 `Definition`, `Theorem`, `Proof`, `Remark`, `Example`입니다. `]` 뒤의 제목은 선택 사항입니다. Typora에서 인용문으로 보여도 블로그에서 박스로 표시됩니다. Typora 자체의 형광펜은 [설정 → Markdown → Highlight](https://support.typora.io/Markdown-Reference/#highlight)에서 켭니다.
+
 ### 3. 번역을 붙이거나 한국어부터 발행하기
 
 먼저 한 언어만 공개해도 됩니다. **새 글.command**를 다시 열고 **같은 글 주소**와 `en`을 선택하면 제목과 본문을 새로 쓸 영어 파일이 만들어집니다. 발행된 번역이 있을 때 방문자가 KO 또는 EN을 누르면 같은 글로 이동합니다. 번역이 없으면 해당 언어가 흐리게 표시됩니다. 번역문은 직접 작성합니다. [Hugo의 파일명별 번역 방식](https://gohugo.io/content-management/multilingual/#translation-by-file-name)을 사용합니다.
