@@ -2,8 +2,8 @@
 title: "About"
 type: page
 ---
-**Causal Notes** is a personal notebook on causal inference and graphical models. **Study** covers concepts, **Review** explores papers, and **Research** records questions and experiments.
+I used to write about everything on one blog. As the posts piled up, I wanted a separate place for the papers I read and the problems I work on in causal inference.
 
-On the home page, open circles represent topics and filled dots represent articles. A line connects an article to one of its tags. Select a topic or an article to read more.
+The name comes from $\operatorname{do}(x)$, the notation for an intervention that sets the variable $X$ to the value $x$.
 
-[Study blog](https://arcstone09.github.io/) · [GitHub](https://github.com/arcstone09)
+[My other blog](https://arcstone09.github.io/) · [GitHub](https://github.com/arcstone09)

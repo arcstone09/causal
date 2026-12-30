@@ -7,21 +7,14 @@
     {{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
     {{ with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">{{ i18n "tags" }}</a>{{ end }}
     {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-    <span class="languages" aria-label="{{ i18n "selectLang" }}">
-      {{- range hugo.Sites -}}
-        {{- $lang := .Language.Lang -}}
-        {{- if eq $lang $.Language.Lang -}}
-          <b lang="{{ $lang }}" aria-current="true">{{ upper $lang }}</b>
-        {{- else -}}
-          {{- $to := where $.Translations "Language.Lang" $lang -}}
-          {{- if $to -}}
-            <a href="{{ (index $to 0).RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}">{{ upper $lang }}</a>
-          {{- else -}}
-            <span title="{{ if $ko }}아직 번역이 없습니다{{ else }}Translation unavailable{{ end }}" aria-disabled="true">{{ upper $lang }}</span>
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}
+    {{- with .Translations }}
+    <span class="languages">
+      {{- range . }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"
+         aria-label="{{ if $ko }}Read in English{{ else }}한국어로 보기{{ end }}">{{ .Language.Label }}</a>
+      {{- end }}
     </span>
+    {{- end }}
     <button class="scheme-btn" hidden type="button" aria-label="{{ i18n "colorSettings" }}" title="{{ i18n "colorSettings" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2z" fill="currentColor"/></svg></button>
   </nav>
 </header>
@@ -49,13 +42,7 @@
                 <img id="logomark" {{ with $logoMark }}src="{{ . }}"{{ end }} alt="{{ $siteTitle }}" />
             {{- end }}
             {{- if or $logoType (not (or $logoMark $logoInlineCSS)) }}
-                {{- $siteTitle := or site.Title site.Params.Title }}
-                {{- with $siteTitle -}}
-                    {{- $estimatedWidth := printf "%dpt" (mul (len . ) 28) -}}
-                    <svg id="logotype" xmlns="http://www.w3.org/2000/svg" version="1.1" width="{{ $estimatedWidth }}" aria-label="{{ . }}">
-                        <text id="logotype__text" y="19.5pt" x="0">{{ . }}</text>
-                    </svg>
-                {{- end }}
+                <span class="wordmark">{{ if eq $siteTitle "do(x)" }}do(<i>x</i>){{ else }}{{ $siteTitle }}{{ end }}</span>
             {{- end }}
         </a>
         <hr class="hide"/>

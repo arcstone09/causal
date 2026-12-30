@@ -1,4 +1,4 @@
-# Causal Notes
+# do(x)
 
 [한국어 홈](https://arcstone09.github.io/causal/ko/) · [English](https://arcstone09.github.io/causal/en/) · [배포 확인](https://github.com/arcstone09/causal/actions)
 
@@ -73,6 +73,10 @@ Typora에서 인라인 수식이 일반 문자처럼 보이면 [Typora 설정 �
 
 박스 종류는 `Definition`, `Theorem`, `Proof`, `Remark`, `Example`입니다. `]` 뒤의 제목은 선택 사항입니다. Typora에서 인용문으로 보여도 블로그에서 박스로 표시됩니다. Typora 자체의 형광펜은 [설정 → Markdown → Highlight](https://support.typora.io/Markdown-Reference/#highlight)에서 켭니다.
 
+#### 글의 목차
+
+글 맨 위에 `toc: true`를 넣고 본문에 `##`와 `###` 제목을 쓰면 목차가 생깁니다. 넓은 화면에서는 왼쪽 목차가 본문을 따라오며 읽는 절을 표시합니다. 좁은 화면에서는 상단의 목차를 누르면 펼쳐집니다. 제목이 없거나 `toc: false`인 글에는 목차가 표시되지 않습니다.
+
 ### 3. 번역을 붙이거나 한국어부터 발행하기
 
 먼저 한 언어만 공개해도 됩니다. **새 글.command**를 다시 열고 **같은 글 주소**와 `en`을 선택하면 제목과 본문을 새로 쓸 영어 파일이 만들어집니다. 발행된 번역이 있을 때 방문자가 KO 또는 EN을 누르면 같은 글로 이동합니다. 번역이 없으면 해당 언어가 흐리게 표시됩니다. 번역문은 직접 작성합니다. [Hugo의 파일명별 번역 방식](https://gohugo.io/content-management/multilingual/#translation-by-file-name)을 사용합니다.
@@ -101,6 +105,8 @@ Brewm의 [인도네시아어 데모](https://foxihd.github.io/hugo-brewm/id/)와
 | 6 / 7 | 연결망 숨기기 / 다시 표시 | 두 언어에 함께 적용 |
 
 변경은 로컬에 먼저 저장됩니다. **미리보기.command**로 확인하고 **발행.command**에서 `hugo.toml`을 선택합니다. 이전 설정은 `.local/settings/`에 보관됩니다. 예시 글은 [examples/post](examples/post)에 따로 있으며, 날짜도 사용 방법을 보여 주기 위한 예시입니다. 4번을 선택하면 개별 페이지, 주제, 연결망과 RSS에서 모두 빠집니다. 예시 파일은 저장소에 남습니다.
+
+한글 본문과 메뉴는 [Pretendard v1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9/packages/pretendard/dist/web/static/woff2-subset)의 Regular와 SemiBold 웹폰트를 로컬에서 불러옵니다. [라이선스](static/vendor/fonts/OFL-Pretendard.txt)는 글꼴과 함께 배포합니다.
 
 ### 직접 조합하기
 

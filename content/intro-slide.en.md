@@ -6,6 +6,6 @@ weight: 1
 build:
   render: never
 ---
-Explore paths, conditional independence and interventions in causal graphs.
+In the chain *X* → *Y* → *Z*, what else does *X* tell us about *Z* once we know *Y*?
 
 [Browse topics]({{< relref "/tags" >}})

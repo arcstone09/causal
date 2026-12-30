@@ -1,5 +1,5 @@
 baseURL = 'https://arcstone09.github.io/causal/'
-title = 'Causal Notes'
+title = 'do(x)'
 theme = 'hugo-brewm'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = true
@@ -46,13 +46,13 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
   locale = 'ko-KR'
   weight = 1
   [languages.ko.params]
-    description = '인과추론과 그래프 모형에 관한 개념 노트, 논문 리뷰, 연구 기록.'
+    description = '그래프 모형과 인과추론. 인과 구조 학습, DAG, LiNGAM.'
 [languages.en]
   label = 'English'
   locale = 'en-US'
   weight = 2
   [languages.en.params]
-    description = 'Study notes, paper reviews and experiments in causal inference and graphical models.'
+    description = 'Graphical models and causal inference. Causal discovery, DAGs and LiNGAM.'
 
 # 영어판에만 슬라이드와 카드를 쓰려면 BEGIN과 END 사이 다섯 줄의 맨 앞에서 #을 지웁니다.
 # BEGIN EN PRESET

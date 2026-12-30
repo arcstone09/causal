@@ -56,7 +56,7 @@ def rewrite(source, option):
 def main():
     os.chdir(ROOT)
     before = CONFIG.read_text(encoding="utf-8")
-    print("Causal Notes · 홈 설정\n")
+    print("do(x) · 홈 설정\n")
     for key, label in MENU.items():
         print(key, " ", label)
     print("\n한 번에 하나씩 적용합니다. 발행 전에는 이 Mac에서만 바뀝니다.")

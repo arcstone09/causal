@@ -78,7 +78,7 @@ def open_editor(path, no_open):
 
 
 def new(args):
-    print("Causal Notes · 새 글 또는 번역 추가")
+    print("do(x) · 새 글 또는 번역 추가")
     slug = args.slug or ask("글 주소에 쓸 영문 소문자와 숫자, 하이픈을 입력하세요. 예) backdoor-criterion")
     if not SLUG.fullmatch(slug) or len(slug) > 96:
         stop("주소에는 영문 소문자, 숫자와 단어 사이의 하이픈만 쓸 수 있습니다.")
@@ -300,7 +300,7 @@ def publish(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Causal Notes")
+    parser = argparse.ArgumentParser(description="do(x)")
     actions = parser.add_subparsers(required=True)
     create = actions.add_parser("new")
     create.add_argument("slug", nargs="?")

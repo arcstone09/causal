@@ -6,6 +6,6 @@ weight: 2
 build:
   render: never
 ---
-Read about model assumptions and small reproducible experiments.
+What assumptions let us distinguish *X* → *Y* from *Y* → *X* using observations alone?
 
 [Read articles]({{< relref "/post" >}})

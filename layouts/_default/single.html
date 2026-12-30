@@ -8,11 +8,12 @@
 {{- define "main" }}
     {{- $isPost := eq .Type "post" }}
     {{- $sf := or site.Params.Posts.sfdefault .Params.sfdefault }}
+    {{- $hasToc := and .Params.toc (in .TableOfContents "<a ") }}
     {{- $series := .GetTerms "series" }}
     {{- with $series }}
         <div id="has-stage" class="section-title pagewidth">{{ range . | first 1 }}<a href="{{ .RelPermalink }}" id="series" aria-label="{{ i18n "series" 1 }} · {{ .Title }}">{{ .Title }}</a>{{ end }}</div>
     {{- end }}
-    <article id="main-article" class="pagewidth {{ if or (not $isPost) $sf }}sf{{ else }}rm{{ end }}"
+    <article id="main-article" class="pagewidth {{ if $hasToc }}with-toc {{ end }}{{ if or (not $isPost) $sf }}sf{{ else }}rm{{ end }}"
         role="document" aria-labelledby="title"
         {{- if not $isPost }}
             data-pagefind-ignore="all"
@@ -24,9 +25,11 @@
             {{ partial "page/title.html" . }}
 {{ if $isPost }}{{ partial "topics.html" . }}{{ end }}
         </header>
-        {{- with .Params.toc }}
-            <br />
-            {{ partial "nav.html" (dict "navID" "TableOfContents" "page" $) }}
+        {{- if $hasToc }}
+        <details id="has-TableOfContents" class="article-toc" data-pagefind-ignore>
+            <summary><span id="toc-label">{{ if eq site.Language.Lang "ko" }}목차{{ else }}Contents{{ end }}</span><span class="toc-current" aria-hidden="true"></span></summary>
+            {{ replace .TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="toc-label">` | safeHTML }}
+        </details>
         {{- end }}
         {{ partial "page/audio.html" . }}
         <section id="content" class="content {{ if or site.Params.posts.secnum .Params.secnum }}secnum{{ end }}" aria-labelledby="title" data-bionRead-safe>
