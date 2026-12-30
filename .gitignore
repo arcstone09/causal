@@ -16,3 +16,7 @@ Thumbs.db
 .idea/
 # New local bundles stay private until explicitly selected for publishing.
 /content/post/*/
+
+# Supabase CLI local state
+/supabase/.temp/
+/supabase/.branches/

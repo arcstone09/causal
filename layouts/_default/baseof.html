@@ -12,6 +12,9 @@
 </head>
 {{- if not (or .Params.headless .Params.target .Params.alias) }}
 <body>
+    {{- $community := site.Params.community.endpoint }}
+    {{- if hugo.IsServer }}{{ $community = site.Params.community.preview }}{{ end }}
+    {{- if and $community (not .Draft) (not .Params.example) }}{{ .Store.Set "community" $community }}{{ end }}
     {{ partial "header.html" . }}
     {{ block "aside" . }}{{ end }}
     {{ "<!-- [main] baseof.html -->" | safeHTML }}
@@ -26,6 +29,7 @@
             {{ "<!-- excluded last block frome some RSS reader and browser reader mode -->" | safeHTML }}
             {{ block "exclude" . }}{{ end }}
         {{ partialCached "main/footer.html" . }}
+        {{ if .Store.Get "community" }}{{ partial "visitors.html" . }}{{ end }}
         </div>
     </main>
     {{ partialCached "footer.html" . }}

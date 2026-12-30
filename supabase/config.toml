@@ -1,0 +1,4 @@
+project_id = "causal-blog"
+
+[functions.dox]
+verify_jwt = false

@@ -1,0 +1,15 @@
+{{- $ko := eq site.Language.Lang "ko" }}
+<div id="visitors" data-url="{{ .Store.Get "community" }}" hidden>
+  <button id="visit-count" type="button" aria-expanded="false" aria-controls="visit-options" title="{{ if $ko }}방문 집계 설정{{ else }}Visitor settings{{ end }}" lang="en">
+    Today <span id="visits-today"></span><span class="visit-dot" aria-hidden="true">·</span>Total <span id="visits-total"></span>
+  </button>
+  <div id="visit-options" hidden>
+    <p>{{ if $ko }}한국 시간 기준으로 같은 브라우저는 하루에 한 번 셉니다. 누적은 일별 방문자 수의 합계입니다.{{ else }}One visit per browser per day, starting at midnight in Seoul. Total is the sum of daily counts.{{ end }}</p>
+    <label><input id="visit-exclude" type="checkbox"> {{ if $ko }}이 브라우저의 방문 제외{{ else }}Exclude visits from this browser{{ end }}</label>
+    <p id="visit-notice" role="status" hidden></p>
+    <button type="button" id="retry-count" hidden>{{ if $ko }}다시 시도{{ else }}Retry{{ end }}</button>
+  </div>
+</div>
+{{- with resources.Get "js/community.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}

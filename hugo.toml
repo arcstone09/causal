@@ -35,6 +35,10 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
   files = ['post/**/images/**', 'post/*/cover.*']
   sites.matrix.languages = '**'
 
+[params.community]
+  endpoint = 'https://mwcbpmngzcejlrngdqxd.supabase.co/functions/v1/dox'  # URL of the public Supabase Edge Function, never a key.
+  preview = ''  # 로컬 미리보기는 실제 방문 수와 댓글에 영향을 주지 않습니다.
+
 [params.feed]
   flowlines = false             # feed에서 표지 없는 글에 선 무늬 넣기
   flowlinesLimit = 6

@@ -1,0 +1,30 @@
+{{- $ko := eq site.Language.Lang "ko" }}
+<section id="discussion" data-article="{{ path.Base .File.Dir }}" data-pagefind-ignore aria-labelledby="comments-label" hidden>
+  <div class="reactions" role="group" aria-label="{{ if $ko }}글 반응{{ else }}Reactions{{ end }}">
+    {{- range $kind := slice "like" "clap" "idea" "think" }}
+      {{- $label := index (dict "like" "Like" "clap" "Applause" "idea" "Insightful" "think" "Thought-provoking") $kind }}
+      {{- if $ko }}{{ $label = index (dict "like" "좋아요" "clap" "박수" "idea" "도움이 됐어요" "think" "생각해 볼 만해요") $kind }}{{ end }}
+      <button type="button" data-kind="{{ $kind }}" title="{{ $label }}" aria-pressed="false">
+        {{- if eq $kind "like" }}
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.35 4.4 13C-2.2 6.3 6.5 -.8 12 5.9 17.5 -.8 26.2 6.3 19.6 13Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        {{- else }}<span aria-hidden="true" class="emoji">{{ index (dict "clap" "👏" "idea" "💡" "think" "🤔") $kind }}</span>
+        {{- end }}
+        <span {{ if ne $kind "like" }}class="visually-hidden"{{ end }}>{{ $label }}</span><span class="n"></span>
+      </button>
+    {{- end }}
+  </div>
+  <h2 id="comments-label">{{ if $ko }}댓글{{ else }}Comments{{ end }} <span id="comment-count"></span></h2>
+  <form id="comment-form" autocomplete="off">
+    <input name="website" class="visually-hidden" tabindex="-1" aria-hidden="true" type="text" autocomplete="off">
+    <input name="name" type="text" maxlength="24" aria-label="{{ if $ko }}이름 (선택){{ else }}Name (optional){{ end }}" placeholder="{{ if $ko }}이름 (선택){{ else }}Name (optional){{ end }}">
+    <textarea name="message" rows="3" maxlength="1500" required aria-label="{{ if $ko }}댓글{{ else }}Comment{{ end }}" placeholder="{{ if $ko }}댓글을 남겨 주세요.{{ else }}Write a comment…{{ end }}"></textarea>
+    <div class="reply-actions">
+      <small>{{ if $ko }}이름을 비우면 익명으로 표시됩니다. 삭제는 작성한 브라우저에서만 가능합니다.{{ else }}Leave the name blank to post anonymously. You can delete your comment from this browser.{{ end }}</small>
+      <button type="submit">{{ if $ko }}등록{{ else }}Post{{ end }}</button>
+    </div>
+  </form>
+  <p role="status" id="comment-notice" hidden></p>
+  <button type="button" id="retry-feedback" hidden>{{ if $ko }}다시 시도{{ else }}Retry{{ end }}</button>
+  <ol id="comment-list"></ol>
+  <button type="button" id="more-comments" hidden>{{ if $ko }}이전 댓글 보기{{ else }}Older comments{{ end }}</button>
+</section>
