@@ -79,14 +79,23 @@ body #main-article{margin:3.1rem auto 1rem;width:min(90%,54rem);padding:0}
 :lang(ko) #main-article #content h2,:lang(ko) #main-article #content h3{font:650 1.44rem/1.5 var(--sf);letter-spacing:-.025em}
 #main-article #content h3{font-size:1.15em}
 #main-article #content a,.endnote a{color:var(--ac)}
-#content .equation,#content .highlight,#content pre,#content table{width:100%;max-width:100%;overflow-x:auto}
+#content .equation,#content .highlight,#content pre{width:100%;max-width:100%;overflow-x:auto}
 #content .equation{font-size:1.22rem;letter-spacing:0;text-align:center;line-height:1.4}
 #content .equation mjx-container[display=true]{min-width:max-content;margin:1.15rem auto}
 #content .equation-inline{letter-spacing:0;font-size:1.05em}
 #content img{max-width:100%;height:auto;display:block;margin:1.3rem auto}
+#main-article #content a.original-image {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5em auto;
+  cursor: zoom-in;
+  border: none;
+  --anm: none;
+}
+#content a.original-image img { width: auto; margin: 0 }
 #content .highlight pre{padding:1.25rem;line-height:1.65;text-align:left;font:1rem/1.7 var(--tt)}
 #content pre code{font:inherit;white-space:pre}
-#content table{display:block}
 #main-article .endnote{margin:3rem 0 1rem;padding:1.1rem 0;border-top:1px solid var(--rule);font:1rem var(--sf)}
 #main-footer{margin:2.4rem auto 2rem;width:min(90%,var(--max-width));padding:0;border-top:1px solid var(--rule)}
 #main-footer #unified-footer{padding:.9rem 0;justify-content:flex-start}
@@ -269,4 +278,95 @@ body[data-scheme=dark] #content .text-ink { color: color-mix(in srgb, var(--ink)
 @media print {
   #content .statement { break-inside: avoid }
   #content mark { text-decoration: underline }
+}
+
+/* Typeset the whole table. Only its wrapper scrolls on narrow screens. */
+#main-article #content .table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 1.65em 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+#content .table-scroll[tabindex]::after {
+  content: "↔  " attr(aria-label);
+  display: block;
+  position: sticky;
+  left: 0;
+  padding-top: .4rem;
+  color: var(--soft);
+  font: 400 .89rem/1.5 var(--sf);
+  text-align: right;
+}
+#content .table-scroll[tabindex]:focus-visible { outline-offset: -2px }
+#content .table-scroll table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: separate;
+  border-block: 1.5px solid color-mix(in srgb, var(--fg) 77%, var(--bg));
+  font: 400 1.13rem/1.56 var(--sf);
+  letter-spacing: -.005em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--fg);
+  overflow: visible;
+}
+#content .table-scroll thead {
+  border: 0;
+  background: color-mix(in srgb, var(--ac) 3.5%, var(--bg));
+}
+#content .table-scroll tbody tr { background: transparent }
+#content .table-scroll :is(th,td) {
+  padding: .62em 1.15em;
+  vertical-align: middle;
+  border: 0;
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+#content .table-scroll th {
+  font-weight: 650;
+  text-wrap: balance;
+  letter-spacing: -.01em;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 32%, var(--bg));
+}
+#content .table-scroll tr + tr td {
+  border-top: 1px solid color-mix(in srgb, var(--fg) 12%, var(--bg));
+}
+#content .table-scroll .short-labels td:first-child { white-space: nowrap }
+#content .table-scroll table:not(.short-labels) th:first-child:nth-last-child(2) { width: 50% }
+#content .table-scroll .short-labels td:first-child.align-start { font-weight: 550 }
+#content .table-scroll .align-left { text-align: left }
+#content .table-scroll .align-right { text-align: right }
+#content .table-scroll .align-center { text-align: center }
+#content .table-scroll .equation-inline { font-size: 1.08em }
+#content .table-scroll .short-labels th:first-child.align-right { width: 1%; white-space: nowrap }
+#content .table-scroll .short-labels tr:has(> :nth-child(3)) > :first-child { white-space: nowrap }
+#content .table-scroll td { text-wrap: pretty }
+#content .table-scroll td:has(> .equation-inline:only-child) + td:last-child { min-width: 11em }
+@media(hover:hover){
+  #content .table-scroll tbody tr:hover { background: color-mix(in srgb, var(--ac) 4%, transparent) }
+}
+@media(max-width:620px){
+  #content .table-scroll table { font-size: 1.04rem }
+  /* Keep an unusually long inline equation inside its own scroll area. */
+  #content :is(p,li) > .equation-inline {
+    display: inline-block;
+    max-width: 100%;
+    overflow: auto hidden;
+    vertical-align: middle;
+    line-height: 1.45;
+    scrollbar-width: thin;
+  }
+  #content .table-scroll :is(th,td) { padding: .68em .64em }
+}
+@media print{
+  #main-article #content .table-scroll { overflow: visible }
+  #content .table-scroll[tabindex]::after { display: none }
+  #content .table-scroll table { font-size: 10pt }
+  #content .table-scroll tr { break-inside: avoid }
 }

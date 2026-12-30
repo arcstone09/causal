@@ -1,0 +1,41 @@
+{{- /* Preserve Markdown alignment. For unmarked columns, choose one alignment
+       for the whole column so that the heading and values line up. */ -}}
+{{- $columns := slice -}}
+{{- $header := index .THead 0 -}}
+{{- $key := le (strings.CountRunes ((index $header 0).Text | plainify)) 14 -}}
+{{- range $i, $head := $header -}}
+  {{- $values := slice -}}
+  {{- range $.TBody -}}
+    {{- with index . $i -}}
+      {{- $v := trim (.Text | plainify | htmlUnescape) " \t\n" -}}
+      {{- if and (eq $i 0) (gt (strings.CountRunes $v) 14) }}{{ $key = false }}{{ end -}}
+      {{- if not (in (slice "" "⋮" "…" "..." "–" "—" "-") $v) -}}
+        {{- $values = $values | append $v -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $alignment := $head.Alignment -}}
+  {{- $text := delimit $values "\n" -}}
+  {{- if and (not $alignment) $values -}}
+    {{- if and (findRE `[0-9]` $text) (not (findRE `[^0-9\s.,+%pP−–/()\[\]-]` $text)) -}}
+      {{- $alignment = "right" -}}
+    {{- else if not (findRE `[^OX○×✓✗✕✘\s]` $text) -}}
+      {{- $alignment = "center" -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $columns = $columns | append (or $alignment "start") -}}
+{{- end -}}
+<div class="table-scroll">
+  <table{{ if $key }} class="short-labels"{{ end }}>
+    <thead>
+      {{- range .THead }}<tr>
+        {{- range $i, $cell := . }}<th scope="col" class="align-{{ index $columns $i }}">{{ .Text }}</th>{{ end -}}
+      </tr>{{ end -}}
+    </thead>
+    <tbody>
+      {{- range .TBody }}<tr>
+        {{- range $i, $cell := . }}<td class="align-{{ index $columns $i }}">{{ .Text }}</td>{{ end -}}
+      </tr>{{ end -}}
+    </tbody>
+  </table>
+</div>

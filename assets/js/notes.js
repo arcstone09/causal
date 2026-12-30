@@ -12,6 +12,41 @@
       } catch {}
     };
   }
+  const korean = document.documentElement.lang.startsWith('ko');
+  // Leave inline illustrations and images with an author-supplied link alone.
+  for (const image of document.querySelectorAll('#content p > img[width][height]:only-child')) {
+    if (image.parentElement.textContent.trim() || image.closest('a')) continue;
+    const zoom = document.createElement('a');
+    zoom.className = 'original-image';
+    zoom.href = image.src;
+    zoom.target = '_blank';
+    zoom.rel = 'noopener';
+    const action = korean ? '새 탭에서 원본 보기' : 'View full size in a new tab';
+    zoom.setAttribute('aria-label', image.alt ? action + ' · ' + image.alt : action);
+    image.replaceWith(zoom);
+    zoom.append(image);
+  }
+  // Only wide tables should be tab stops. MathJax can change width after load.
+  const tables = document.querySelectorAll('#content .table-scroll > table');
+  if (tables.length && 'ResizeObserver' in window) {
+    const hint = korean ? '좌우로 스크롤' : 'Scroll horizontally';
+    const watch = new ResizeObserver(entries => {
+      for (const {target} of entries) {
+        const frame = target.closest('.table-scroll');
+        if (frame.scrollWidth > frame.clientWidth + 1) {
+          frame.tabIndex = 0;
+          frame.setAttribute('role', 'region');
+          frame.setAttribute('aria-label', hint);
+        } else {
+          for (const attr of ['tabindex', 'role', 'aria-label']) frame.removeAttribute(attr);
+        }
+      }
+    });
+    for (const table of tables) {
+      watch.observe(table);
+      watch.observe(table.parentElement);
+    }
+  }
   const menu = document.querySelector('.filters');
   if (!menu) return;
   const filters = [...menu.querySelectorAll('button')];

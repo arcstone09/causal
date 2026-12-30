@@ -1,8 +1,12 @@
 {{- $u := urls.Parse .Destination -}}
 {{- $src := .Destination -}}
+{{- $image := false -}}
 {{- if not $u.IsAbs -}}
   {{- with .PageInner.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
     {{- $src = .RelPermalink -}}
+    {{- if in (slice "image/png" "image/jpeg" "image/webp" "image/gif") .MediaType.Type -}}
+      {{- $image = . -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">{{- /* no trailing whitespace */ -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $image }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async">{{- /* Preserve punctuation after inline images. */ -}}

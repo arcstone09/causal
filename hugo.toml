@@ -28,6 +28,13 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
   target = 'content'
   files = ['! **']
 
+# 이미지 폴더와 표지를 글이 있는 언어에 연결합니다. 한 언어로만 쓴 글도 같은 경로를 사용합니다.
+[[module.mounts]]
+  source = 'content'
+  target = 'content'
+  files = ['post/**/images/**', 'post/*/cover.*']
+  sites.matrix.languages = '**'
+
 [params.feed]
   flowlines = false             # feed에서 표지 없는 글에 선 무늬 넣기
   flowlinesLimit = 6
