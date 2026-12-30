@@ -13,7 +13,7 @@ typora-copy-images-to: ./images
 
 
 
-# Three Aspects of Graphical Model research
+# Four Aspects of Graphical Model research
 
 Research on graphical models spans four broad areas of study. In this post, I’ll take a bird’s-eye view of *modeling*, *learning*, *inference*, and *statistical theory*.
 

@@ -13,7 +13,7 @@ typora-copy-images-to: ./images
 
 
 
-# Three Aspects of Graphical Model research
+# Four Aspects of Graphical Model research
 
 Graphical Model 이라는 하나의 거대한 연구 분야는 크게 *Modeling*, *Learning*, *Inference*, *Statistical Theory* 의 키워드의 카테고리로 이루어졌다고 볼 수 있다. 이 글에서는 Graphical Model 의 위 세부 분야에 대해 넓은 시각에서 알아보고자 한다.
 
