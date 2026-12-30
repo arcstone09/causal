@@ -1,0 +1,21 @@
+{{ "<!-- js.html -->" | safeHTML }}
+{{- $js_files := slice
+    (resources.Get "js/default.js")
+    (resources.Get "js/accessibility.js")
+}}
+
+{{- $hugo_brewm := resources.Concat "hugo-brewm.js" $js_files }}
+{{- with $hugo_brewm }}
+    {{- with resources.ExecuteAsTemplate "hugo-brewm.js" $ . | minify }}
+        {{- $js := . }}
+        {{- if eq hugo.Environment "development" }}
+            <script src="{{ $js.Permalink }}" defer></script>
+        {{- else }}
+            {{- with . | fingerprint "sha256" }}
+                <script src="{{ .RelPermalink }}"
+                    integrity="{{ .Data.Integrity }}" crossorigin="anonymous"
+                    defer></script>
+            {{- end }}
+        {{- end }}
+    {{- end }}
+{{- end }}

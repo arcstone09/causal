@@ -1,0 +1,15 @@
+{{- $nodes := slice -}}{{- $links := slice -}}{{- $seen := dict -}}
+{{- range partial "notes.html" site.RegularPages -}}
+  {{- $pid := printf "post:%s" .TranslationKey -}}
+  {{- $label := .Params.short | default .LinkTitle -}}
+  {{- $nodes = $nodes | append (dict "id" $pid "name" $label "title" .Title "url" .RelPermalink "kind" (lower (.Params.genre | default "study"))) -}}
+  {{- range .GetTerms "tags" -}}
+    {{- $tid := printf "tag:%s" .Data.Term -}}
+    {{- if not (isset $seen $tid) -}}
+      {{- $nodes = $nodes | append (dict "id" $tid "name" .LinkTitle "title" .LinkTitle "url" .RelPermalink "kind" "topic") -}}
+      {{- $seen = merge $seen (dict $tid true) -}}
+    {{- end -}}
+    {{- $links = $links | append (dict "source" $pid "target" $tid) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "nodes" $nodes "links" $links) -}}

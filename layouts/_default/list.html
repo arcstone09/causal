@@ -1,0 +1,64 @@
+{{- define "head" -}}
+    {{ "<!-- list.html [head] -->" | safeHTML }}
+    {{- $enableSlide := not site.Params.home.disableSlide }}
+    {{- $slides := where .Site.RegularPages "Type" "slide" }}
+    {{- if and .IsHome $enableSlide $slides }}
+        <style>
+            body{margin:auto!important;max-width:2560px!important;}body::-webkit-scrollbar{display:none!important;}body>footer.pagewidth,body>header.pagewidth{padding:0 calc(1.5rem + 1ex);}body>aside.has-crsl{display:flex;position:fixed;left:0;float:left;flex-direction:column-reverse;width:38vw;height:var(--vbody);}body>main#home{width:60vw;margin-left:auto;}body>main#home>aside#list-tags{top:var(--vhead);right:0;margin:1rem auto;width:calc(100% - var(--golden-ratio));}#home #top{padding:0 1rem;}#home #list-posts{padding:1rem}div[role="feed"]{padding:0 2ex 0 0;}.has-crsl .feed-item,#home .feed-item,hr.ldots{width:unset;}#main-footer>.pagewidth{padding:0;}#i18n-menu>.on-plank,#more-menu>.on-plank,#duckduckgo,.pagefind-ui{margin-right:1rem;}#has-search-fallback.pagewidth{padding-right:1rem;}#grain,a.section-title::after{display:none;}@media (max-width:1152px){#home #top{margin-top:var(--vfoot)}body>aside.has-crsl{position:unset;float:unset;padding:0;width:unset}body>main#home,aside.has-crsl{margin:auto;width:unset;max-width:var(--max-width)}aside + main#home{margin-top:var(--vhead)}}@media (max-width:640px){body>main#home>aside#list-tags,#home #list-posts{margin:var(--bigskip) auto;padding:0 var(--void);width:var(--golden-ratio)}div[role="feed"]{padding:0}.form.on-plank,.pagefind-ui{margin-right:1ex}}
+            .crsl__nav{display:flex;justify-content:flex-end;z-index:1;padding:1ex;font-size:var(--small);width:100%}aside .crsl{scroll-snap-type:x mandatory}.slide{overflow:hidden}.slide>.crsl__nav{bottom:0}.crsl__nav>ul{overflow-x:auto;white-space:nowrap}.crsl nav a{display:flex;z-index:2;font-size:var(--small)}.slide__cover{flex:1 1 40%;padding:1.5rem 0 1.5rem 1.5rem;height:100%;max-height:1024px}.slide__content{padding:0 2rem;width:100%;max-height:100%;overflow-y:auto}.slide__content h1.section-title{padding:var(--smallskip) 0 1ex;font-size:var(--Large)}.slide__content h2{font-size:var(--large)}.slide__content h3{font-size:var(--normalsize)}.slide__content p,.slide__content ul,.slide__content ol{max-width:36rem}.slide__content .footnotes p,.slide__cover + .slide__content p{max-width:unset}.slide__cover + .slide__content{flex:1 1 60%;margin-bottom:5rem;height:unset}.slide__cover img{border-radius:1ex;width:100%;height:100%;object-fit:cover}.slide>.crsl__nav{position:sticky;position:-webkit-sticky;padding-right:2ex}.slide>nav a{margin:auto;border-radius:2rem;background:var(--fg);padding:1ex 1em .6ex;text-transform:uppercase;letter-spacing:.1em;color:var(--bg)}@media (max-width:640px){.crsl__nav{right:0}aside .crsl>div,aside .crsl>section,aside .slide{flex-direction:column;justify-content:end;height:100%}.slide__cover{padding:unset;height:unset}.slide__cover img{position:absolute;left:0;border-radius:3ex;padding:1rem;max-width:100%}.crsl__nav + .crsl .slide__cover img{height:100%}.slide__cover + .slide__content{flex:unset;z-index:0;margin:1rem 2rem 2rem;border-radius:1ex;background:var(--bg);padding:1rem;width:auto}.slide__cover + .slide__content.white{background:none;color:#fff}.slide__cover + .slide__content.black{background:none;color:#000}.crsl__nav>ul.rounded{width:100%;text-align:right}}
+            {{- if not site.Params.Feed.Flowlines }}
+                #home #list-posts{max-width:var(--max-width)}#list-tags nav{max-width:36rem}@media (min-width:1421px){body>main#home>aside#list-tags{width:calc(100% - 36rem);padding:0 var(--bigskip)}}
+            {{- end }}
+        </style>
+    {{- end }}
+{{- end -}}
+
+{{- define "aside" -}}
+    {{- $enableSlide := not site.Params.home.disableSlide }}
+    {{- if and .IsHome $enableSlide}}
+        {{ partialCached "carousel.html" . }}
+        <hr class="hide"/>
+    {{- end }}
+{{- end -}}
+
+{{ define "top" }}
+  {{- if .IsHome }}{{ partial "mast.html" . }}{{ end -}}
+{{ end }}
+{{ define "main" }}
+{{ $ko := eq site.Language.Lang "ko" }}
+{{ if eq .Kind "taxonomy" }}
+  <section class="archive" id="notes">
+    <h1 class="section-title">{{ i18n .Data.Plural }}</h1>
+    <div class="term-list">
+      {{ range .Data.Terms.Alphabetical }}
+        {{ $list := partial "notes.html" .Pages }}
+        {{ if $list }}<a href="{{ .Page.RelPermalink }}"><strong>{{ .Page.LinkTitle }}</strong><span>{{ len $list }}</span></a>{{ end }}
+      {{ end }}
+    </div>
+  </section>
+{{ else }}
+  {{ $posts := partial "notes.html" .RegularPagesRecursive }}
+  {{ if .IsHome }}{{ $posts = partial "notes.html" site.RegularPages }}{{ end }}
+  {{ if eq .Kind "term" }}{{ $posts = partial "notes.html" .Pages }}{{ end }}
+  {{- $hasSubjects := and .IsHome (not site.Params.home.disableListing) $posts }}
+  <section class="archive{{ if $hasSubjects }} with-subjects{{ end }}" id="notes">
+    <div class="archive-body">
+    <div class="archive-top">
+      {{- if .IsHome }}<h2 class="section-title">{{ i18n "recent" }}</h2>{{ else }}<h1 class="section-title">{{ .Title }}</h1>{{ end }}
+      <nav class="filters" aria-label="{{ if $ko }}글 종류{{ else }}Article type{{ end }}" hidden>
+        <button data-filter="all" aria-pressed="true">{{ if $ko }}전체{{ else }}All{{ end }}</button>
+        {{ range slice "study" "review" "research" }}<button data-filter="{{ . }}" aria-pressed="false">{{ title . }}</button>{{ end }}
+      </nav>
+    </div>
+    {{ if and .IsSection .Content }}{{ .Content }}{{ end }}
+    {{ range $posts.GroupByDate "2006-01" }}
+      <div class="month"><h2 class="section-title">{{ if $ko }}{{ (time.AsTime (printf "%s-01" .Key)).Format "2006년 1월" }}{{ else }}{{ (time.AsTime (printf "%s-01" .Key)).Format "January 2006" }}{{ end }}</h2>
+        <div>{{ range .Pages }}{{ partial "row.html" . }}{{ end }}</div>
+      </div>
+    {{ end }}
+    <p id="empty" {{ if $posts }}hidden{{ end }}>{{ i18n "noArticle" }}</p>
+    </div>
+    {{ if $hasSubjects }}<div class="subject-column">{{ partial "subjects.html" . }}</div>{{ end }}
+  </section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,19 @@
+{{- $ko := eq site.Language.Lang "ko" -}}
+{{- $feed := eq site.Params.home.listStyle "feed" -}}
+<article class="note-row{{ if $feed }} feed-row{{ end }}" data-genre="{{ lower (.Params.genre | default "study") }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+  <div class="note-info">
+    <div class="note-line">
+      {{ partial "genre.html" . }}
+      {{ if .Params.example }}<small class="sample">{{ if $ko }}예시{{ else }}Sample{{ end }}</small>{{ end }}
+      {{ if .Draft }}<small>{{ if $ko }}초안{{ else }}Draft{{ end }}</small>{{ end }}
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{- if $feed }}<p>{{ or .Description (.Summary | plainify | truncate 155) }}</p>{{ partial "topics.html" . }}{{ end -}}
+  </div>
+  {{- if $feed }}
+    {{- $src := partial "page/cover.html" (dict "page" .) -}}
+    {{- if $src }}<img class="note-cover" alt="" src="{{ $src }}" loading="lazy">
+    {{- else if site.Params.feed.flowlines }}<img class="note-cover flow" alt="" src="{{ partial "flowlines.html" . }}" loading="lazy">{{ end -}}
+  {{- end }}
+</article>

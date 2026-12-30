@@ -1,0 +1,2 @@
+{{- $posts := where . "Type" "post" -}}
+{{- return $posts.ByDate.Reverse -}}

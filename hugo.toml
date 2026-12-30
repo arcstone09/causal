@@ -1,0 +1,106 @@
+baseURL = 'https://arcstone09.github.io/causal/'
+title = 'Causal Notes'
+theme = 'hugo-brewm'
+defaultContentLanguage = 'ko'
+defaultContentLanguageInSubdir = true
+timeZone = 'Asia/Seoul'
+enableRobotsTXT = true
+hasCJKLanguage = true
+capitalizeListTitles = false
+disableHugoGeneratorInject = true
+ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
+
+# 홈 화면의 기본 설정. 한 언어에서만 바꾸려면 아래 [languages.en.params.home] 예시 참고.
+[params.home]
+  network = true                # 움직이는 글·주제 연결망
+  graphHeight = 332             # 데스크톱 높이(px)
+  disableSlide = true           # false = 영어 데모의 추천 글 슬라이드
+  disableListing = false        # true = 홈의 주제 바로가기 숨기기
+  featuredListing = ['tags']    # tags = 주제, series = 시리즈
+  listStyle = 'archive'         # archive = 연·월별 목록, feed = 요약 카드
+
+# 본인 글과 예시 글은 별도 폴더입니다. 아래 files = ['! **'] 로 바꾸면 예시가 사이트 전체에서 빠집니다.
+[[module.mounts]]
+  source = 'content'
+  target = 'content'
+[[module.mounts]]
+  source = 'examples'
+  target = 'content'
+  files = ['**']
+
+[params.feed]
+  flowlines = false             # feed에서 표지 없는 글에 선 무늬 넣기
+  flowlinesLimit = 21
+
+[languages.ko]
+  label = '한국어'
+  locale = 'ko-KR'
+  weight = 1
+  [languages.ko.params]
+    description = '인과추론과 그래프 모형에 관한 개념 노트, 논문 리뷰, 연구 기록.'
+[languages.en]
+  label = 'English'
+  locale = 'en-US'
+  weight = 2
+  [languages.en.params]
+    description = 'Study notes, paper reviews and experiments in causal inference and graphical models.'
+
+# 영어판에만 다른 옵션을 쓰려면 다음 줄에서 앞의 #을 지웁니다.
+# [languages.en.params.home]
+#   disableSlide = false
+#   listStyle = 'feed'
+# [languages.en.params.feed]
+#   flowlines = true
+
+[params]
+  unifiedFooter = true
+  copyright = '© arcstone09'
+  disableFootBar = false
+  coffeeStat = false
+  [params.author]
+    name = 'arcstone09'
+  [params.typeface]
+    webSafe = false
+    roman = 'crimson'
+    sans = 'inter'
+    localHost = false            # 세 글꼴은 assets/css/typeface에서 로컬 파일로 연결합니다.
+  [params.logo]
+    logoType = true
+  [params.style.light]
+    bg = '#f9f9f9'
+    fg = '#111111'
+    ac = '#0033bb'
+  [params.style.dark]
+    bg = '#111111'
+    fg = '#f9f9f9'
+    ac = '#ffaa00'
+  [params.posts]
+    noIndent = true
+    disableHistory = true
+    colophon = false
+    related = false
+    share = false
+  [params.comments]
+    disabled = true
+  [params.search]
+    enable = false
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false
+[markup.highlight]
+  style = 'github-dark'
+  noClasses = true
+[taxonomies]
+  tag = 'tags'
+  series = 'series'
+[outputs]
+  home = ['html', 'rss', 'json']
+[services.rss]
+  limit = 30

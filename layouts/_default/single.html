@@ -1,0 +1,43 @@
+{{ define "head" }}
+    {{ $render := .Content }}
+    {{ if .Store.Get "tex" }}
+    <script>window.MathJax = {tex:{tags:"ams"},options:{enableMenu:false},chtml:{matchFontHeight:false}};</script>
+    <script defer src="{{ "vendor/mathjax/tex-chtml-full.js" | relURL }}"></script>
+    {{ end }}
+{{ end }}
+{{- define "main" }}
+    {{- $isPost := eq .Type "post" }}
+    {{- $sf := or site.Params.Posts.sfdefault .Params.sfdefault }}
+    {{- $series := .GetTerms "series" }}
+    {{- with $series }}
+        <div id="has-stage" class="section-title pagewidth">{{ range . | first 1 }}<a href="{{ .RelPermalink }}" id="series" aria-label="{{ i18n "series" 1 }} · {{ .Title }}">{{ .Title }}</a>{{ end }}</div>
+    {{- end }}
+    <article id="main-article" class="pagewidth {{ if or (not $isPost) $sf }}sf{{ else }}rm{{ end }}"
+        role="document" aria-labelledby="title"
+        {{- if not $isPost }}
+            data-pagefind-ignore="all"
+        {{- else }}
+            data-pagefind-body
+        {{- end }}>
+        <header aria-labelledby="title">
+            {{ if $isPost }}<div class="post-meta">{{ partial "genre.html" . }}{{ partial "page/timestamp.html" . }}{{ if .Params.example }}<small>{{ if eq site.Language.Lang "ko" }}예시 글{{ else }}Sample article{{ end }}</small>{{ end }}{{ if .Draft }}<small>{{ if eq site.Language.Lang "ko" }}초안{{ else }}Draft{{ end }}</small>{{ end }}</div>{{ end }}
+            {{ partial "page/title.html" . }}
+{{ if $isPost }}{{ partial "topics.html" . }}{{ end }}
+        </header>
+        {{- with .Params.toc }}
+            <br />
+            {{ partial "nav.html" (dict "navID" "TableOfContents" "page" $) }}
+        {{- end }}
+        {{ partial "page/audio.html" . }}
+        <section id="content" class="content {{ if or site.Params.posts.secnum .Params.secnum }}secnum{{ end }}" aria-labelledby="title" data-bionRead-safe>
+            {{- if or .Params.task site.Params.Post.enableCheckbox }}
+                {{ replace .Content "disabled=" "" | safeHTML }}
+            {{- else }}
+                {{ .Content }}
+            {{- end }}
+        </section>
+        {{- if $isPost }}
+            <div class="endnote">{{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}</div>
+        {{- end }}
+    </article>
+{{- end }}

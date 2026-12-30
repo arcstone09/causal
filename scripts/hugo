@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Run one pinned Hugo Extended build on macOS or a Linux x86_64 runner."""
+import hashlib
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+BIN = ROOT / ".local" / "bin" / "hugo"
+VERSION = "0.168.0"
+ASSETS = {
+    "Darwin": ("darwin-universal.pkg", "6e8c6a1e6db996bb9e71c8728461f372c78f12eb18135b709837227debf84940"),
+    "Linux": ("linux-amd64.tar.gz", "787f100057328824f38c6ad7c87ff10d6451ae0a7bc39cedaad0dd2bcde17e53"),
+}
+
+
+def install():
+    system = platform.system()
+    if system not in ASSETS or (system == "Linux" and platform.machine() not in ("x86_64", "amd64")):
+        raise SystemExit(f"Install Hugo Extended {VERSION} in .local/bin/hugo for this platform.")
+    suffix, digest = ASSETS[system]
+    url = f"https://github.com/gohugoio/hugo/releases/download/v{VERSION}/hugo_extended_{VERSION}_{suffix}"
+    BIN.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=BIN.parent) as tmp:
+        base = Path(tmp)
+        archive = base / suffix
+        print(f"Hugo Extended {VERSION} · {suffix}", flush=True)
+        subprocess.run(["curl", "-fsSL", "--retry", "3", "--connect-timeout", "20", url, "-o", archive], check=True)
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+            raise SystemExit("Hugo 파일의 체크섬이 일치하지 않아 설치를 중단했습니다.")
+        if system == "Darwin":
+            subprocess.run(["pkgutil", "--expand-full", archive, base / "pkg"], check=True)
+            source = base / "pkg" / "Payload" / "hugo"
+        else:
+            subprocess.run(["tar", "-xzf", archive, "-C", base, "hugo"], check=True)
+            source = base / "hugo"
+        shutil.copyfile(source, base / "verified-hugo")
+        (base / "verified-hugo").chmod(0o755)
+        (base / "verified-hugo").replace(BIN)
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    if not BIN.is_file():
+        install()
+    version = subprocess.check_output([BIN, "version"], text=True)
+    if f"v{VERSION}" not in version or "+extended" not in version:
+        sys.exit(f"Expected Hugo Extended {VERSION} at {BIN}")
+    os.environ["HUGO_CACHEDIR"] = str(ROOT / ".local" / "cache")
+    os.execv(str(BIN), [str(BIN), *sys.argv[1:]])

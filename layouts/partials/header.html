@@ -1,0 +1,64 @@
+{{- $ko := eq site.Language.Lang "ko" -}}
+<header class="pagewidth journal-nav">
+  <div id="background-header" class="background" aria-hidden="true"></div>
+  <a class="skip" href="{{ if .IsHome }}#notes{{ else }}#top{{ end }}">{{ i18n "toContent" }}</a>
+  {{ partialCached "header/logo.html" . site.Language.Lang }}
+  <nav class="journal-tools" aria-label="{{ i18n "main" }}">
+    {{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">{{ i18n "tags" }}</a>{{ end }}
+    {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    <span class="languages" aria-label="{{ i18n "selectLang" }}">
+      {{- range hugo.Sites -}}
+        {{- $lang := .Language.Lang -}}
+        {{- if eq $lang $.Language.Lang -}}
+          <b lang="{{ $lang }}" aria-current="true">{{ upper $lang }}</b>
+        {{- else -}}
+          {{- $to := where $.Translations "Language.Lang" $lang -}}
+          {{- if $to -}}
+            <a href="{{ (index $to 0).RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}">{{ upper $lang }}</a>
+          {{- else -}}
+            <span title="{{ if $ko }}아직 번역이 없습니다{{ else }}Translation unavailable{{ end }}" aria-disabled="true">{{ upper $lang }}</span>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    </span>
+    <button class="scheme-btn" hidden type="button" aria-label="{{ i18n "colorSettings" }}" title="{{ i18n "colorSettings" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2z" fill="currentColor"/></svg></button>
+  </nav>
+</header>
+{{- define "partials/main/header.html" -}}
+  {{- if not .IsHome -}}
+  <div class="trail"><a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a>
+    {{ if and .IsPage (eq .Type "post") }}<span>/</span>{{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ else if eq .Kind "term" }}<span>/</span><a href="{{ .Parent.RelPermalink }}">{{ i18n .Data.Plural }}</a>{{ end }}
+  </div>
+  {{- end -}}
+{{- end -}}
+{{- define "partials/header/logo.html" -}}
+    {{ "<!-- logo.html -->" | safeHTML }}
+    {{- $logoMark := site.Params.logo.logoMark }}
+    {{- $logoType := site.Params.logo.logoType }}
+    {{- $logoInlineCSS := site.Params.logo.logoInlineCSS }}
+    {{- $siteTitle := or site.Title site.Params.Title }}
+    {{- if or $logoType $logoMark $logoInlineCSS }}
+    <div id="logo">
+        <a href="{{ absLangURL "" }}" aria-label="{{ $siteTitle }}" aria-description="{{ i18n "home" }}">
+            {{- with site.Params.logo.logoMarkDark }}
+                <img id="logomark--dark" src="{{ . }}" alt="{{ $siteTitle }}" />
+            {{- end }}
+            {{- if or $logoMark $logoInlineCSS }}
+                <img id="logomark" {{ with $logoMark }}src="{{ . }}"{{ end }} alt="{{ $siteTitle }}" />
+            {{- end }}
+            {{- if or $logoType (not (or $logoMark $logoInlineCSS)) }}
+                {{- $siteTitle := or site.Title site.Params.Title }}
+                {{- with $siteTitle -}}
+                    {{- $estimatedWidth := printf "%dpt" (mul (len . ) 28) -}}
+                    <svg id="logotype" xmlns="http://www.w3.org/2000/svg" version="1.1" width="{{ $estimatedWidth }}" aria-label="{{ . }}">
+                        <text id="logotype__text" y="19.5pt" x="0">{{ . }}</text>
+                    </svg>
+                {{- end }}
+            {{- end }}
+        </a>
+        <hr class="hide"/>
+    </div>
+    {{- end }}
+{{- end }}

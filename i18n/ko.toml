@@ -1,0 +1,238 @@
+[404PageNotFound]
+other = "페이지를 찾을 수 없습니다"
+[404Alert]
+other = "잠시 후 홈으로 이동합니다."
+[404ReturnHome]
+other = "홈으로 돌아가기"
+[accessibility]
+other = "읽기 설정"
+[accessTime]
+other = "열람일"
+[allPosts]
+other = "전체 글"
+[appearance]
+other = "화면"
+[articles]
+other = "글"
+[audio]
+other = "오디오"
+[author]
+other = "작성자"
+[back]
+other = "뒤로"
+[baselineStretch]
+other = "줄 간격"
+[bionRead]
+other = "단어 강조"
+[breadcrumb]
+other = "현재 위치"
+[buildTime]
+other = "생성일"
+[bypass]
+other = "건너뛰기"
+[categories]
+other = "분류"
+[close]
+other = "닫기"
+[coffeeStat]
+other = "커피 기록"
+[coffeeCount]
+other = "커피 "
+[coffeeCountPost]
+other = "과 함께 썼습니다."
+[colophon]
+other = "출판 정보"
+[colorPalette]
+other = "색상 팔레트"
+[colorSettings]
+other = "화면 밝기 전환"
+[comments]
+other = "댓글"
+[contrast]
+other = "대비"
+[contrib]
+other = "기여하기"
+[contribAskReader]
+other = "글이 도움이 됐나요?"
+[contribAskReaderResponse]
+other = "감사합니다."
+[contribAskReaderToContribute]
+other = "다음과 같은 방법으로 참여할 수 있습니다."
+[contribCoffeeStat]
+other = "이 글에는 커피"
+[contribCoffeeStatPost]
+other = "이 필요했습니다."
+[copy]
+other = "링크 복사"
+[copying]
+other = "복사 중"
+[ctaComments]
+other = "댓글 쓰기"
+[cup]
+other = "잔"
+[currentLang]
+other = "현재 언어"
+[dark]
+other = "어둡게"
+[darkMode]
+other = "다크 모드"
+[defaultColor]
+other = "기본"
+[defaultContrast]
+other = "기본"
+[deuteranopia]
+other = "녹색맹"
+[discover]
+other = "주제 둘러보기"
+[editedBy]
+other = "편집"
+[email]
+other = "이메일"
+[featuredImg]
+other = "표지"
+[fediverseBluesky]
+other = "Bluesky에서 답글 쓰기"
+[fediverseErr]
+other = "댓글을 불러올 수 없습니다."
+[fediverseIsLoading]
+other = "댓글을 불러오는 중입니다."
+[fediverseReplies]
+other = "답글"
+[fediverseReblogs]
+other = "공유"
+[fediverseFavourites]
+other = "좋아요"
+[focusMode]
+other = "집중 모드"
+[followRSS]
+other = "RSS 구독"
+[fontSize]
+other = "글자 크기"
+[home]
+other = "홈"
+[ifNoAudioSupport]
+other = "브라우저가 오디오를 지원하지 않습니다."
+[in]
+other = "소속"
+[inNewTab]
+other = "새 탭"
+[keepInTouch]
+other = "연락하기"
+[lessContrast]
+other = "낮음"
+[light]
+other = "밝게"
+[link]
+other = "링크"
+[main]
+other = "주 메뉴"
+[marginpar]
+other = "여백 주석"
+[menuControls]
+other = "접근성 메뉴"
+[modified]
+other = "수정"
+[monochrome]
+other = "흑백"
+[more]
+other = "더 보기"
+[moreContrast]
+other = "높음"
+[nav]
+other = "메뉴"
+[networkGraph]
+other = "글과 주제 연결망"
+[next]
+other = "다음"
+[noArticle]
+other = "아직 표시할 글이 없습니다."
+[noArticlePost]
+other = "다른 주제도 둘러보세요."
+[noComment]
+other = "아직 댓글이 없습니다."
+[noGiscus]
+other = "댓글에는 자바스크립트와 로컬 저장소가 필요합니다."
+[noScript]
+other = "자바스크립트를 사용할 수 없습니다."
+[noLocalStorage]
+other = "설정을 저장할 수 없습니다."
+[note]
+other = "노트"
+[on]
+other = "일자"
+[OpenDyslexic]
+other = "OpenDyslexic 글꼴"
+[optimizeSR]
+other = "스크린 리더 최적화"
+[optimizeSRDesc]
+other = "스크린 리더와 포인터로 탐색할 때 표시를 최적화합니다."
+[pages]
+other = "페이지"
+[pagination]
+other = "페이지 이동"
+[posts]
+other = "글"
+[postsBy]
+other = "작성자"
+[postsOn]
+other = "관련 글"
+[poweredBy]
+other = "제작 도구"
+[prev]
+other = "이전"
+[print]
+other = "인쇄"
+[protanopia]
+other = "적색맹"
+[published]
+other = "발행"
+[readingTime]
+other = "분 소요"
+[recent]
+other = "최근 글"
+[redactionHistory]
+other = "수정 이력"
+[redactionNotes]
+other = "수정 사항을 기록합니다."
+[related]
+other = "관련 글"
+[reset]
+other = "초기화"
+[reviewedBy]
+other = "검토"
+[save]
+other = "저장"
+[search]
+other = "검색"
+[seeAll]
+other = "전체 보기"
+[seeMore]
+other = "모든 주제"
+[section]
+other = "구역"
+[selectLang]
+other = "언어 선택"
+[series]
+other = "시리즈"
+[share]
+other = "공유"
+[shareOn]
+other = "공유하기"
+[slide]
+other = "슬라이드"
+[stage]
+other = "단계"
+[switchLangTo]
+other = "언어 전환"
+[TableOfContents]
+other = "목차"
+[tags]
+other = "주제"
+[toContent]
+other = "본문 바로가기"
+[toTop]
+other = "맨 위로"
+[top-nav]
+other = "상단 메뉴"
+[tritanopia]
+other = "청색맹"

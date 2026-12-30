@@ -1,0 +1,17 @@
+/* Brewm demo fonts, served locally with their OFL files. */
+@font-face {
+    font-family: 'Inconsolata';
+    font-style: normal;
+    font-weight: 200 900;
+    font-stretch: 100%;
+    font-display: swap;
+    src: local('Inconsolata'),
+         url("./vendor/fonts/inconsolata-latin-400-normal.woff2") format('woff2');
+
+    ascent-override: 88%;
+    descent-override: 30%;
+}
+
+:root {
+    --tt: 'Inconsolata', Menlo, monospace;
+}

@@ -1,0 +1,4 @@
+<section class="mast">
+  {{ if .Content }}<div class="hero__content">{{ .Content }}</div>{{ end }}
+  {{ if site.Params.home.network }}{{ partial "network.html" . }}{{ end }}
+</section>

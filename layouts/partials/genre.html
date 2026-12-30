@@ -1,0 +1,3 @@
+{{- $genre := lower (.Params.genre | default "study") -}}
+{{- if not (in (slice "study" "review" "research") $genre) }}{{ errorf "Unknown genre %q in %s. Use study, review or research." $genre .File.Path }}{{ end -}}
+<span class="genre {{ $genre }}" lang="en">{{ title $genre }}</span>

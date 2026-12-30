@@ -1,0 +1,7 @@
+{{- /* Keep TeX untouched for the same renderer used in Typora. */ -}}
+{{- .Page.Store.Set "tex" true -}}
+{{- if eq .Type "block" -}}
+<div class="equation">\[{{ .Inner }}\]</div>
+{{- else -}}
+<span class="equation-inline">\({{ .Inner }}\)</span>
+{{- end -}}

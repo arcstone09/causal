@@ -1,0 +1,11 @@
+{{ range site.Params.home.featuredListing }}
+  {{ $tax := . }}
+  {{ with index site.Taxonomies $tax }}
+  <aside class="subject-index">
+    <h2 class="section-title">{{ i18n $tax }}</h2>
+    <nav class="subjects" aria-label="{{ i18n $tax }}">
+      {{- range .ByCount }}{{ if partial "notes.html" .Pages }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>{{ end }}{{ end -}}
+    </nav>
+  </aside>
+  {{ end }}
+{{ end }}
