@@ -1,6 +1,11 @@
 (() => {
   const btn = document.querySelector('.scheme-btn');
   const toggle = document.getElementById('lightSwitch');
+  // Brewm sets data-scheme when restoring a saved preference. Keep its contrast choice.
+  if (toggle && !document.body.dataset.scheme) {
+    toggle.checked = true;
+    setColor();
+  }
   if (btn && toggle) {
     btn.hidden = false;
     btn.onclick = () => {

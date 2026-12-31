@@ -4,6 +4,17 @@
   --vhead: 4.2rem;
   --vfoot: 3rem;
 }
+/* Match the initial paint to the journal default until Brewm applies reader settings. */
+@media screen {
+  html:not(.light):not(:has(body[data-scheme=light])) { color-scheme: dark }
+  html:not(.light) body:not([data-scheme]) {
+    --off: #fff;
+    --bg: {{ site.Params.style.dark.bg }};
+    --fg: {{ site.Params.style.dark.fg }};
+    --ac: {{ site.Params.style.dark.ac }};
+    --mid: {{ or site.Params.style.dark.mid "#9e9e9e" }};
+  }
+}
 /* Pretendard 1.3.9. Keep Brewm's Latin fonts and serve the Korean text locally. */
 @font-face {
   font-family: Pretendard;
@@ -255,6 +266,7 @@ body>main#home #top{padding-inline:0}
 .feed-row .note-info p{margin:.55rem 0 .75rem;font:400 1.09rem/1.6 var(--sf);color:var(--soft)}
 .feed-row .note-info h3{font-size:var(--Large);font-weight:550}
 .feed-row .note-cover{width:28%;height:auto;aspect-ratio:1}
+body[data-scheme=dark] .note-cover[src$="/graphical-model-01/cover.webp"] { mix-blend-mode: lighten }
 .note-line small.sample{margin-left:0;font-size:.94rem}
 #notes .filters{font:400 1.09rem/1.45 var(--sf);gap:1.12rem}
 :lang(en) #main-article #content h2{letter-spacing:normal}
