@@ -7,6 +7,7 @@
 {{ end }}
 {{- define "main" }}
     {{- $isPost := eq .Type "post" }}
+    {{- $share := and $isPost (not .Draft) (not .Params.example) }}
     {{- $sf := or site.Params.Posts.sfdefault .Params.sfdefault }}
     {{- $hasToc := and .Params.toc (in .TableOfContents "<a ") }}
     {{- $series := .GetTerms "series" }}
@@ -21,7 +22,12 @@
             data-pagefind-body
         {{- end }}>
         <header aria-labelledby="title">
-            {{ if $isPost }}<div class="post-meta">{{ partial "genre.html" . }}{{ partial "page/timestamp.html" . }}{{ if .Params.example }}<small>{{ if eq site.Language.Lang "ko" }}예시 글{{ else }}Sample article{{ end }}</small>{{ end }}{{ if .Draft }}<small>{{ if eq site.Language.Lang "ko" }}초안{{ else }}Draft{{ end }}</small>{{ end }}</div>{{ end }}
+            {{ if $isPost }}
+            <div class="post-meta">
+                {{ partial "genre.html" . }}{{ partial "page/timestamp.html" . }}{{ if .Params.example }}<small>{{ if eq site.Language.Lang "ko" }}예시 글{{ else }}Sample article{{ end }}</small>{{ end }}{{ if .Draft }}<small>{{ if eq site.Language.Lang "ko" }}초안{{ else }}Draft{{ end }}</small>{{ end }}
+                {{ if $share }}{{ partial "article-share-button.html" . }}{{ end }}
+            </div>
+            {{ end }}
             {{ partial "page/title.html" . }}
 {{ if $isPost }}{{ partial "topics.html" . }}{{ end }}
         </header>
@@ -42,7 +48,18 @@
         {{- if $isPost }}
             {{ partial "related-notes.html" . }}
             {{ if .Store.Get "community" }}{{ partial "discussion.html" . }}{{ end }}
-            <div class="endnote">{{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}</div>
+            <div class="endnote">
+                {{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}
+                {{ if $share }}{{ partial "article-share-button.html" . }}{{ end }}
+            </div>
         {{- end }}
     </article>
+    {{ if $share }}{{ partial "article-share.html" . }}{{ end }}
 {{- end }}
+
+{{- define "partials/article-share-button.html" -}}
+<button type="button" class="post-share" aria-haspopup="dialog" aria-controls="share-dialog" data-pagefind-ignore hidden>
+  <span class="share-emoji" aria-hidden="true">💌</span>
+  {{ if eq site.Language.Lang "ko" }}공유하기{{ else }}Share{{ end }}
+</button>
+{{- end -}}
