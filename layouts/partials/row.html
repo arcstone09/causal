@@ -18,6 +18,8 @@
       {{- $intro := replaceRE `(?is)<h[1-6][^>]*>.*?</h[1-6]>` "" .Summary | plainify | strings.TrimSpace }}
       {{- with or .Description ($intro | truncate 155) }}<p>{{ . }}</p>{{ end }}
       {{ partial "topics.html" . }}
+    {{- else if $ko }}
+      {{- with .Description }}<p class="note-description">{{ . }}</p>{{ end }}
     {{- end -}}
   </div>
   {{- if $feed }}

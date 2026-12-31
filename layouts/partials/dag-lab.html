@@ -1,0 +1,95 @@
+{{- $ko := eq site.Language.Lang "ko" -}}
+{{ with resources.Get "css/dag-lab.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+<div class="dag-switch" hidden role="group" aria-label="{{ if $ko }}그래프 보기{{ else }}Graph view{{ end }}">
+  <button type="button" data-view="lab" aria-controls="dag-lab">{{ if $ko }}DAG 실험실{{ else }}DAG lab{{ end }}</button>
+  <button type="button" data-view="network" aria-controls="network-graph">{{ if $ko }}글 연결망{{ else }}Article map{{ end }}</button>
+</div>
+<section id="dag-lab" hidden aria-label="{{ if $ko }}DAG 실험실{{ else }}DAG lab{{ end }}">
+  <div class="dag-editor">
+    <div class="dag-tools dag-float" role="group" aria-label="{{ if $ko }}그래프 편집{{ else }}Graph tools{{ end }}">
+      <button class="dag-grip" type="button" title="{{ if $ko }}도구 이동{{ else }}Move tools{{ end }}" aria-label="{{ if $ko }}도구 이동{{ else }}Move tools{{ end }}"></button>
+      <div class="dag-draw"></div>
+      <div class="dag-actions" hidden>
+        <label class="dag-select" hidden>
+          <select class="dag-edge-type" aria-label="{{ if $ko }}엣지 종류 변경{{ else }}Change edge type{{ end }}">
+            <option value="directed">→ {{ if $ko }}방향{{ else }}Directed{{ end }}</option>
+            <option value="undirected">— {{ if $ko }}무방향{{ else }}Undirected{{ end }}</option>
+            <option value="bidirected">↔ {{ if $ko }}양방향{{ else }}Bidirected{{ end }}</option>
+          </select>
+        </label>
+      </div>
+      <div class="dag-history"></div>
+      <div class="dag-project">
+        <label class="dag-select dag-examples" title="{{ if $ko }}예제{{ else }}Examples{{ end }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.2" d="M7.5 7.5h.01M16.5 16.5h.01M12 12h.01M7.5 16.5h.01M16.5 7.5h.01"/></g></svg>
+          <select class="dag-example" aria-label="{{ if $ko }}그래프 예제{{ else }}Load a graph{{ end }}">
+            <option value="" disabled selected>{{ if $ko }}예제{{ else }}Examples{{ end }}</option>
+            <option value="blank">{{ if $ko }}빈 그래프{{ else }}Blank graph{{ end }}</option>
+            <option value="butterfly">{{ if $ko }}나비 모양{{ else }}Butterfly{{ end }}</option>
+            <option value="chain">{{ if $ko }}연쇄{{ else }}Chain{{ end }}  X → M → Y</option>
+            <option value="fork">{{ if $ko }}공통 원인{{ else }}Fork{{ end }}  X ← Z → Y</option>
+            <option value="collider">{{ if $ko }}충돌점{{ else }}Collider{{ end }}  X → M ← Y</option>
+            <option value="diamond">{{ if $ko }}두 매개 경로{{ else }}Parallel mediators{{ end }}</option>
+            <option value="undirected">{{ if $ko }}무방향{{ else }}Undirected{{ end }}  X — Z — Y</option>
+            <option value="latent">{{ if $ko }}잠재 공통 원인{{ else }}Latent cause{{ end }}  X ↔ M ← Y</option>
+          </select>
+        </label>
+      </div>
+      <div class="dag-zoom"></div>
+    </div>
+    <div class="dag-body">
+      <div class="dag-plot">
+        <div class="dag-field">
+          <svg class="dag-svg" tabindex="0" role="group" aria-label="{{ if $ko }}그래프 그리기{{ else }}Draw a graph{{ end }}" aria-describedby="dag-hint">
+            <rect class="dag-space" fill="transparent" x="-100vw" width="300vw" height="100%"></rect>
+            <g class="dag-world">
+              <g class="dag-edges"></g>
+              <path class="dag-preview" visibility="hidden"></path>
+              <g class="dag-nodes"></g>
+            </g>
+          </svg>
+          <input class="dag-name" hidden autocomplete="off" spellcheck="false" maxlength="40" aria-label="{{ if $ko }}노드 이름{{ else }}Node name{{ end }}">
+          <div class="dag-empty" hidden aria-hidden="true">+</div>
+          <div class="dag-notice" role="status" hidden></div>
+        </div>
+        <div class="visually-hidden" id="dag-hint"></div>
+      </div>
+      <div class="dag-analysis dag-float" role="region" aria-labelledby="dag-heading">
+        <div class="dag-summary">
+          <h2 id="dag-heading" tabindex="0" title="{{ if $ko }}수식 이동{{ else }}Move results{{ end }}">{{ if $ko }}조건부 독립{{ else }}Independencies{{ end }}</h2>
+          <span class="dag-count visually-hidden" aria-live="polite" aria-atomic="true"></span>
+          <label class="dag-select dag-options" title="{{ if $ko }}조건 집합 선택{{ else }}Conditioning sets{{ end }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+            <select class="dag-scope" aria-label="{{ if $ko }}조건 집합 범위{{ else }}Conditioning sets{{ end }}">
+              <option value="minimal">{{ if $ko }}최소 조건{{ else }}Minimal sets{{ end }}</option>
+              <option value="all">{{ if $ko }}전체 보기{{ else }}All sets{{ end }}</option>
+              <option value="given">{{ if $ko }}조건 지정{{ else }}Choose set{{ end }}</option>
+            </select>
+          </label>
+        </div>
+        <div class="dag-given" hidden role="group" aria-label="{{ if $ko }}조건으로 고정할 변수{{ else }}Variables to condition on{{ end }}"></div>
+        <div class="dag-results"></div>
+        <div class="dag-info" hidden>
+          <div class="dag-info-title">{{ if $ko }}독립성 읽기{{ else }}Reading the results{{ end }}</div>
+          <p class="dag-method"></p>
+          {{ if $ko }}
+            <p>빈 곳을 끌면 화면이, 노드를 끌면 위치가 바뀝니다. 선을 끌어 휘거나 눌러 종류를 바꾸세요. 노드 옆의 +를 빈 곳까지 끌면 새 노드가 연결됩니다.</p>
+            <p>각 식의 왼쪽 두 변수는 세로선 뒤의 변수를 조건으로 독립입니다. 세로선이 없으면 주변 독립입니다.</p>
+            <p>방향 그래프는 d-분리, 무방향 그래프는 조건 노드를 제거한 뒤의 경로로 판정합니다. 혼합 그래프는 각 ↔를 숨은 공통 원인으로, 각 —를 항상 조건에 넣는 공통 결과로 바꾼 DAG에서 판정합니다.</p>
+            <p>최소 조건은 더 작은 부분집합으로 같은 두 변수를 분리할 수 없는 경우입니다. 조건을 추가하면 독립이 깨질 수도 있습니다.</p>
+            <p>노드 10개까지 모든 조건 집합을 검사합니다. 더 큰 그래프는 분리 가능한 각 쌍의 최소 조건을 하나씩 보여 줍니다. 조건을 직접 지정할 수도 있습니다. 식이 없다는 사실만으로 종속을 단정할 수 없습니다.</p>
+          {{ else }}
+            <p>Drag the background to pan, a node to move it or a line to bend it. Select a line to change its type. Drag the + on a node to empty space to grow a new branch.</p>
+            <p>The two variables are independent given those after the bar. With no bar, they are marginally independent.</p>
+            <p>We use d-separation for DAGs and remove conditioned nodes to check connectivity in undirected graphs. For mixed graphs, we expand each ↔ to a hidden common cause and each — to an always-conditioned common effect, then use d-separation.</p>
+            <p>A minimal set has no smaller separating subset for that pair. Adding conditions can break independence.</p>
+            <p>All sets are checked up to 10 nodes. Larger graphs show one minimal set per separable pair. You can also choose conditions directly. A missing statement does not prove dependence.</p>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog class="dag-dialog" aria-label="{{ if $ko }}DAG 실험실{{ else }}DAG lab{{ end }}"></dialog>
+{{- $options := dict "targetPath" "js/dag-lab.js" "minify" true "target" "es2020" -}}
+{{ with resources.Get "js/dag-lab.js" | js.Build $options | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

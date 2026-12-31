@@ -1,11 +1,11 @@
 ---
-title: "From Distributions to Graphs"
-short: "From D to G"
+title: "확률분포에서 그래프로"
+short: "분포에서 그래프로"
 date: "2026-12-31"
 genre: study
 tags: ["Graphical Model", "Probabilistic Modeling", "Graph Theory", "Independence Theory", "Causal Discovery"]
 series: [Probabilistic Modeling]
-description: "조건부 독립성만으로 DAG를 어디까지 복원할 수 있는지 알아보고, PC 알고리즘으로 네 변수의 CPDAG를 구한다."
+description: "조건부 독립성만으로 화살표 방향까지 알 수 있을까? PC 알고리즘으로 시험 사례의 그래프를 복원하고, 시험지 종류를 뺀 결과와 비교한다."
 coverAlt: "한 점에서 갈라진 금빛과 청록빛 두 경로가 반대편의 어두운 점에서 만나는 모습"
 draft: false
 toc: true
@@ -13,7 +13,7 @@ typora-copy-images-to: ./images
 ---
 
 
-# Markov Equivalence and Causal Structure Learning
+# 마르코프 동치와 인과 구조 학습 {#markov-equivalence-and-causal-structure-learning}
 
 [이전 글](../probabilistic-modeling-01/index.ko.md)에서는 시험에 관한 그래프를 하나 그려 놓고 이야기를 시작했다. 이번에는 그 그림을 지우고 변수 네 개만 남겨 보자. $A$는 공부량, $B$는 시험지의 종류, $C$는 시험 점수 구간, $D$는 최종 합격 여부이다.
 
@@ -33,7 +33,7 @@ $$
 
 ## From Modeling to Learning
 
-[Graphical Models at a Glance](../graphical-model-01/index.ko.md)의 분류를 다시 보자. 이전 글에서는 *Modeling* 아래의 *Probabilistic Modeling*에서 DAG와 MRF를 가지고 조건부 독립성을 표현했다. 이 글의 앞부분도 같은 영역에 속한다. Faithfulness와 Markov Equivalence가 분류도에서 *Independence Theory*에 들어가 있던 이유를 알아볼 것이다.
+[그래프 모형과 인과추론 한눈에 보기](../graphical-model-01/index.ko.md)의 분류를 다시 보자. 이전 글에서는 *Modeling* 아래의 *Probabilistic Modeling*에서 DAG와 MRF를 가지고 조건부 독립성을 표현했다. 이 글의 앞부분도 같은 영역에 속한다. Faithfulness와 Markov Equivalence가 분류도에서 *Independence Theory*에 들어가 있던 이유를 알아볼 것이다.
 
 그 후에 두 번 관점을 바꾼다.
 

@@ -1,11 +1,11 @@
 ---
 title: "그래프 모형과 인과추론 한눈에 보기"
-short: "A Bird's-Eye View"
+short: "그래프 모형 한눈에 보기"
 date: "2026-12-31"
 genre: study
 tags: ["Graphical Model", "Causal Inference"]
 series: ["Graphical Model"]
-description: "DAG의 화살표는 언제 인과관계를 뜻할까? 비와 우산의 예로 관측과 개입의 차이를 짚고, 베이지안 네트워크와 LiNGAM으로 그래프 모형의 네 가지 연구 주제를 살펴본다."
+description: "우산을 보면 비가 온다고 짐작할 수 있다. 그럼 사람들이 우산을 펴면 비가 올까? 관측과 개입의 차이에서 출발해 그래프 모형의 네 가지 연구 주제를 살펴본다."
 coverAlt: "격자, 점, 등고선과 반투명한 면으로 표현한 두 봉우리의 확률 곡면"
 draft: false
 toc: true
@@ -14,7 +14,7 @@ typora-copy-images-to: ./images
 
 
 
-# Four Aspects of Graphical Model research
+# 그래프 모형 연구의 네 가지 주제 {#four-aspects-of-graphical-model-research}
 
 Graphical Model 이라는 하나의 거대한 연구 분야는 크게 *Modeling*, *Learning*, *Inference*, *Statistical Theory* 의 키워드의 카테고리로 이루어졌다고 볼 수 있다. 이 글에서는 Graphical Model 의 위 세부 분야에 대해 넓은 시각에서 알아보고자 한다.
 

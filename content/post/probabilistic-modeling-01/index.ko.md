@@ -1,11 +1,11 @@
 ---
-title: "From Graphs to Distributions"
-short: "From G to D"
+title: "그래프에서 확률분포로"
+short: "그래프에서 분포로"
 date: "2026-12-31"
 genre: study
 tags: ["Graphical Model", "Probabilistic Modeling", "Graph Theory", "Independence Theory", "Probability Model"]
 series: [Probabilistic Modeling]
-description: "시험 점수를 알면 공부량이 언제 유용해질까? 같은 네 변수를 DAG와 무방향 그래프로 표현하고, 조건부 독립성과 결합분포가 어떻게 연결되는지 살펴본다."
+description: "무작위로 받은 시험지가 어떻게 공부량을 짐작할 단서가 될까? 그래프에서 조건부 독립성을 읽고 결합분포를 분해해 본다."
 coverAlt: "청록색 구슬이 이룬 격자에서 사선으로 잘린 단면의 구슬만 금빛으로 빛나는 모습"
 draft: false
 toc: true
@@ -14,9 +14,9 @@ typora-copy-images-to: ./images
 
 
 
-# Conditional Independence in Graphical Models
+# 그래프 모형에서의 조건부 독립 {#conditional-independence-in-graphical-models}
 
-[Graphical Models at a Glance](../graphical-model-01/index.ko.md)에서 공부 시간, 시험 점수, 합격 여부를 가지고 다음과 같은 이야기를 했다. 시험 점수를 이미 알고 있다면 공부 시간을 추가로 알아도 합격 여부에 관한 정보가 더 생기지 않는다고 하자. 이때 세 확률변수의 결합분포를 분해하는 과정에서 조건으로 들어가 있던 공부 시간을 하나 지울 수 있었다.
+[그래프 모형과 인과추론 한눈에 보기](../graphical-model-01/index.ko.md)에서 공부 시간, 시험 점수, 합격 여부를 가지고 다음과 같은 이야기를 했다. 시험 점수를 이미 알고 있다면 공부 시간을 추가로 알아도 합격 여부에 관한 정보가 더 생기지 않는다고 하자. 이때 세 확률변수의 결합분포를 분해하는 과정에서 조건으로 들어가 있던 공부 시간을 하나 지울 수 있었다.
 
 이번에는 시험지를 두 종류 만들어서 학생들에게 무작위로 나누어 주었다고 해 보자. 학생이 공부를 많이 했는지를 알고 싶은데, 이 학생이 쉬운 시험지를 받았다는 정보를 얻었다. 이게 무슨 도움이 될까? 공부를 다 하고 시험장에 들어와서 시험지를 뽑았으니 별 도움이 되지 않을 것 같다.
 
@@ -739,7 +739,7 @@ $$
 
 여기까지가 *Modeling*에서 한 일이다. 이번에는 시험 점수와 합격 여부가 기록된 데이터만 주어졌다고 하자. 시험지를 무작위로 배정했다는 배경지식도, 처음에 그려 놓았던 화살표도 잠시 잊어버리자. 표본이 무한히 많아서 $\mathcal I(P)$를 정확히 알 수 있다면 **처음 그림의 어느 부분까지 다시 그릴 수 있을까?**
 
-[From Distributions to Graphs](../probabilistic-modeling-02/index.ko.md)에서는 이 문제를 공부한다.
+[확률분포에서 그래프로](../probabilistic-modeling-02/index.ko.md)에서는 이 문제를 공부한다.
 
 ---
 

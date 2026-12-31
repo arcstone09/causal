@@ -53,7 +53,8 @@
     {{ if and .IsSection .Content }}{{ .Content }}{{ end }}
     {{ range $posts.GroupByDate "2006-01" }}
       <div class="month"><h2 class="section-title">{{ if $ko }}{{ (time.AsTime (printf "%s-01" .Key)).Format "2006년 1월" }}{{ else }}{{ (time.AsTime (printf "%s-01" .Key)).Format "January 2006" }}{{ end }}</h2>
-        <div>{{ range .Pages }}{{ partial "row.html" . }}{{ end }}</div>
+        {{- /* Keep same-date posts in the same order across translated titles. */}}
+        <div>{{ range (sort .Pages "TranslationKey").ByDate.Reverse }}{{ partial "row.html" . }}{{ end }}</div>
       </div>
     {{ end }}
     <p id="empty" {{ if $posts }}hidden{{ end }}>{{ i18n "noArticle" }}</p>

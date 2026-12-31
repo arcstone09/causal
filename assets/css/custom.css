@@ -227,7 +227,17 @@ body>main#home #top{padding-inline:0}
   text-wrap: balance;
 }
 #home .mast .hero__content p{max-width:38rem;font:400 var(--small)/1.55 var(--sf);margin:.65rem 0 0}
-:lang(ko) #home .mast .hero__content h1{font:600 1.86rem/1.42 var(--sf);letter-spacing:-.032em}
+/* Subset for the current Korean home title. Fall back for new characters. */
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("./vendor/fonts/gowun-batang-ko-title-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+:lang(ko) #home .mast .hero__content h1 {
+  font: 400 2.12rem/1.35 "Gowun Batang", "AppleMyungjo", "Batang", serif;
+  letter-spacing: -.028em;
+}
 .archive.with-subjects{display:grid;grid-template-columns:minmax(0,1fr) 18rem;column-gap:3.25rem}
 .subject-column{align-self:start}
 #notes .section-title{font:550 1.09392rem/1.414 var(--sf);text-transform:uppercase;letter-spacing:2pt;padding:0;margin:0}
@@ -269,6 +279,13 @@ body>main#home #top{padding-inline:0}
 .terms{display:flex;gap:.25rem 1rem;flex-wrap:wrap;color:var(--soft);font:400 1rem/1.5 var(--sf)}
 .feed-row .terms{margin:.35rem 0 0}
 .feed-row .note-info p{margin:.55rem 0 .75rem;font:400 1.09rem/1.6 var(--sf);color:var(--soft)}
+.note-info .note-description {
+  margin: .43rem 0 0;
+  max-width: 44rem;
+  font: 400 1.08rem/1.62 var(--sf);
+  color: var(--soft);
+  text-wrap: pretty;
+}
 .feed-row .note-info h3{font-size:var(--Large);font-weight:550}
 .feed-row .note-cover{width:28%;height:auto;aspect-ratio:1}
 body[data-scheme=dark] .note-cover[src$="/graphical-model-01/cover.webp"] { mix-blend-mode: lighten }
@@ -304,7 +321,7 @@ body:has(>aside.has-crsl) .subject-column{margin-top:2rem}
   .languages a:lang(en){font-size:1.06rem}
   #home .mast .hero__content{padding:1.1rem 0 .4rem}
   #home .mast .hero__content h1{font-size:1.95rem}
-  :lang(ko) #home .mast .hero__content h1{font-size:1.53rem}
+  :lang(ko) #home .mast .hero__content h1{font-size:1.76rem}
   #home .mast .hero__content p{font-size:1.04rem}
   .network{margin-top:.14rem}
   .graph-canvas{min-height:290px;max-height:42vh}
@@ -317,6 +334,7 @@ body:has(>aside.has-crsl) .subject-column{margin-top:2rem}
   .archive .archive-top{gap:.6rem}
   .month .note-row{gap:.8rem}
   .note-row time{font-size:1.1rem}
+  :lang(ko) .note-row h3{font-size:clamp(1.25rem,4.9vw,1.48rem);text-wrap:balance}
   .feed-row .note-cover{max-width:25%}
   .term-list{grid-template-columns:1fr}
   body #main-article{margin-top:2rem}

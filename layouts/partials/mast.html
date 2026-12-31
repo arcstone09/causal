@@ -1,4 +1,5 @@
 <section class="mast">
   {{ if .Content }}<div class="hero__content">{{ .Content }}</div>{{ end }}
+  {{ partial "dag-lab.html" . }}
   {{ if site.Params.home.network }}{{ partial "network.html" . }}{{ end }}
 </section>

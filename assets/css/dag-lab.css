@@ -1,0 +1,301 @@
+/* The drawing shares the page background. Only the outer page edge clips it. */
+#home #top { overflow-x:clip }
+#home .mast { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center }
+.mast :is(.network,#dag-lab) { grid-column:1/-1; min-width:0 }
+.dag-switch,.dag-editor,.dag-dialog {
+  --chalk:color-mix(in srgb,var(--fg) 86%,var(--bg));
+  --teal:#08796c;
+  --gold:#9c5404;
+  color:var(--fg);
+  font:400 1rem/1.4 var(--sf),var(--korean);
+  hyphens:none;
+}
+body[data-scheme=dark] :is(.dag-switch,.dag-editor,.dag-dialog) {
+  --teal:#84dcca;
+  --gold:#ffcb72;
+}
+.dag-switch { display:flex; gap:1.4rem; padding-top:1.4rem }
+:is(.dag-switch,.dag-editor) button,.dag-editor select {
+  font:inherit;
+  letter-spacing:normal;
+  text-transform:none;
+  cursor:pointer;
+  color:inherit;
+  box-shadow:none;
+  padding:0;
+  background:none;
+  margin:0;
+  border:none;
+  border-radius:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:0;
+  white-space:nowrap;
+  transition:color .15s,transform .15s;
+}
+.dag-switch button { position:relative; height:2.45rem; color:var(--soft); font-size:1.04rem }
+.dag-switch button[aria-pressed=true] { color:var(--fg); font-weight:600 }
+.dag-switch button[aria-pressed=true]:after {
+  content:'';
+  position:absolute;
+  bottom:-3px;
+  left:-3%;
+  width:106%;
+  height:6px;
+  border-top:2.5px solid var(--teal);
+  border-radius:60% 43%;
+  transform:rotate(-3deg);
+}
+.dag-switch button:hover { color:var(--teal) }
+#dag-lab,.dag-dialog { container-type:inline-size }
+.dag-editor {
+  display:flex;
+  flex-direction:column-reverse;
+  position:relative;
+  --plot-h:clamp(22rem,35svh,26rem);
+  --unit:2.85rem;
+}
+.dag-body { display:grid; grid-template-columns:minmax(0,1fr) 18rem; gap:5%; height:var(--plot-h) }
+.dag-plot,.dag-field { min-width:0; min-height:0; position:relative; height:100% }
+.dag-field { z-index:1 }
+.dag-field.is-moving { z-index:5 }
+.dag-svg {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  max-width:none;
+  height:100%;
+  overflow:visible;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:none;
+  cursor:grab;
+  -webkit-tap-highlight-color:transparent;
+}
+.dag-svg:active,.dag-svg [data-node]:active { cursor:grabbing }
+.dag-field:not([data-mode=move]) :is(.dag-svg,[data-node]) { cursor:crosshair }
+.dag-svg [data-node] { cursor:grab; outline:none; color:var(--teal) }
+.dag-svg [data-edge] { cursor:move; outline:none; color:color-mix(in srgb,var(--fg) 73%,var(--bg)) }
+.dag-hit { stroke:transparent; stroke-width:22; fill:none; pointer-events:stroke }
+.dag-line,.dag-heads,.dag-preview { stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
+.dag-heads { stroke-width:2.2 }
+.dag-preview { color:var(--teal); stroke-dasharray:4 5; pointer-events:none }
+.dag-svg [data-edge]:is(:hover,.is-selected,:focus-visible) { color:var(--gold) }
+.dag-svg [data-edge]:is(:hover,.is-selected,:focus-visible) .dag-line { stroke-width:2.6 }
+.dag-disc {
+  fill:var(--bg);
+  stroke:var(--teal);
+  stroke-width:2.1;
+  vector-effect:non-scaling-stroke;
+  transform-origin:0 0;
+  transition:fill .16s,stroke .16s;
+}
+.dag-ring { fill:none; stroke:none; pointer-events:none }
+.dag-svg text { font:italic 27px var(--rm); fill:var(--fg); pointer-events:none }
+.dag-svg .dag-long { font:500 16px var(--sf),var(--korean) }
+.dag-svg [data-node]:is(.is-selected,.is-target,.is-given,:hover) .dag-disc {
+  fill:color-mix(in srgb,currentColor 21%,var(--bg)); stroke:currentColor; stroke-width:2.6;
+}
+.dag-svg [data-node].is-given { color:var(--gold) }
+.dag-svg :is(.is-given,[data-node]:focus-visible) .dag-ring { stroke:currentColor; stroke-width:1.1 }
+.dag-port { visibility:hidden; cursor:crosshair }
+.dag-port circle { stroke:var(--bg); stroke-width:2px; fill:var(--teal) }
+.dag-port path { stroke:var(--bg); stroke-width:2px; stroke-linecap:round }
+.dag-field[data-mode=move]:not(.is-moving) [data-node]:is(:hover,.is-selected) .dag-port { visibility:visible }
+.dag-eyes { opacity:0; fill:#fffdf5; stroke:#24221c; stroke-width:1.35; pointer-events:none; transform:translateY(7px); transition:transform .22s cubic-bezier(.3,1.8,.45,1),opacity .1s }
+.dag-eyes circle { stroke:none; fill:#191919 }
+.dag-svg [data-node]:is(:nth-child(3),:hover,.is-selected) .dag-eyes { opacity:1; transform:none }
+.dag-field.is-moving .is-selected .dag-eyes { transform:translateY(-3px) }
+.dag-field .dag-name {
+  position:absolute;
+  box-sizing:border-box;
+  height:38px;
+  font:500 16px var(--sf),var(--korean);
+  padding:0 10px;
+  margin:0;
+  border:0;
+  border-bottom:2px solid var(--teal);
+  border-radius:0;
+  background:var(--bg);
+  color:var(--fg);
+  text-align:center;
+  outline:none;
+}
+.dag-empty,.dag-notice { position:absolute; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; text-wrap:balance; width:max-content; max-width:90% }
+.dag-empty { top:40%; color:var(--soft); font:300 2.4rem var(--sf) }
+.dag-notice { bottom:.8rem; padding:.5rem .8rem; background:var(--bg); color:var(--gold) }
+
+/* A movable row of drawing tools, with no permanent panel behind it. */
+.dag-float { position:relative; z-index:3; width:fit-content; max-width:100% }
+.dag-tools,.dag-tools>div,.dag-summary,.dag-info-title { display:flex; align-items:center }
+.dag-tools { flex-wrap:wrap; gap:.1rem 1rem; margin-top:.5rem; color:var(--soft); user-select:none }
+.dag-tools>div { gap:.14rem }
+.dag-tools button,.dag-editor .dag-select,.dag-summary button,.dag-info-title button {
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  width:var(--unit);
+  height:var(--unit);
+  flex-shrink:0;
+}
+.dag-editor :is(button,.dag-select) svg {
+  display:block;
+  height:1.46rem;
+  width:1.46rem;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  flex:none;
+  transition:transform .18s;
+}
+.dag-tools .dag-draw { color:var(--chalk); gap:.38rem }
+.dag-draw button:nth-child(1) svg { transform:rotate(-9deg) }
+.dag-tools button span { display:none }
+.dag-editor .dag-select { cursor:pointer; transition:color .15s }
+.dag-editor .dag-select select { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px }
+.dag-editor option { background:var(--bg); color:var(--fg) }
+.dag-editor :is(button,.dag-select):is(:hover,:focus-within) { color:var(--teal) }
+.dag-editor :is(button,.dag-select):hover svg { transform:rotate(-7deg) translateY(-2px) scale(1.13) }
+.dag-editor button:disabled { opacity:.3; cursor:default }
+.dag-editor .dag-history button:disabled { display:none }
+.dag-history:not(:has(button:enabled)) { display:none }
+.dag-editor .dag-draw button[aria-pressed=true] { color:var(--gold) }
+.dag-draw button[aria-pressed=true]:before {
+  content:'';
+  position:absolute;
+  inset:1px 0;
+  border:1.7px solid;
+  border-radius:56% 47% 54% 48%;
+  transform:rotate(-18deg);
+}
+.dag-editor .dag-select:focus-within,.dag-editor :focus-visible { outline:2px solid var(--teal); outline-offset:0 }
+.dag-editor .dag-svg:focus { outline:none }
+.dag-tools .dag-grip {
+  cursor:grab; margin-right:-.8rem; width:1.6rem; touch-action:none; color:var(--soft)
+}
+.dag-grip:before {
+  content:'';
+  width:12px;
+  height:18px;
+  background:radial-gradient(circle,currentColor 1.2px,transparent 1.55px) 0 0 / 6px 6px;
+  opacity:.6;
+}
+.dag-float.dragging { z-index:6 }
+.dag-float.dragging :is(.dag-grip,#dag-heading) { cursor:grabbing; color:var(--gold) }
+.dag-editor .dag-actions .dag-select { width:auto; min-width:4.5rem; padding-inline:.25rem }
+.dag-editor .dag-actions select { color:var(--teal); opacity:1; position:static; width:auto; height:var(--unit); font-size:1rem }
+.dag-actions,.dag-tools .dag-actions button { color:var(--teal) }
+.dag-zoom button svg { width:1.27rem; height:1.27rem }
+.dag-actions button[data-icon=undirected] { transform:rotate(-10deg) }
+.dag-editor [data-icon=remove]:hover { color:#d56a2d }
+
+/* Equations on the page, movable by their heading. */
+.dag-analysis {
+  min-width:0;
+  min-height:0;
+  max-height:100%;
+  width:100%;
+  align-self:center;
+  display:flex;
+  flex-direction:column;
+  padding-block:.45rem;
+  pointer-events:none;
+}
+.dag-analysis > * { pointer-events:auto }
+.dag-summary { width:fit-content; max-width:100%; gap:.15rem; margin:0 0 .5rem .65rem }
+#dag-heading,.dag-info-title {
+  font:600 1.14rem/1.45 var(--sf);
+  letter-spacing:0;
+  margin:0;
+  padding:0;
+  color:var(--fg);
+  text-transform:none;
+}
+#dag-heading { padding-block:.45rem; margin-right:.6rem; cursor:grab; touch-action:none; user-select:none; transition:color .15s }
+#dag-heading:hover { color:var(--teal) }
+.dag-summary button,.dag-summary .dag-select,.dag-info-title button { width:2.2rem; height:2.2rem; color:var(--soft) }
+.dag-editor .dag-summary svg { width:1.18rem; height:1.18rem }
+.dag-summary .is-active { color:var(--gold) }
+.dag-results {
+  min-height:0;
+  overflow:auto;
+  scrollbar-width:thin;
+  overscroll-behavior:contain;
+  width:fit-content;
+  max-width:100%;
+}
+.dag-results.more-below { mask-image:linear-gradient(black calc(100% - 1.65rem),transparent) }
+.dag-editor .dag-statement {
+  display:block;
+  text-align:left;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font:italic 1.62rem/1.35 var(--rm);
+  padding:.38rem .68rem;
+  color:var(--chalk);
+  text-shadow:1px 0 var(--bg),-1px 0 var(--bg);
+}
+.dag-editor .dag-statement[aria-pressed=true] { color:var(--gold) }
+.dag-statement:hover { transform:translateX(3px) }
+.dag-statement .dag-text { font:500 1.08rem/1.35 var(--sf),var(--korean) }
+.dag-independent,.dag-bar { display:inline-block; font:400 1.33rem/1 "Apple Symbols","Cambria Math",serif; margin:0 .78rem; color:var(--teal) }
+.dag-bar { color:var(--soft); margin-inline:.85rem }
+.dag-editor .dag-more { padding:.5rem .65rem; color:var(--teal) }
+.dag-none,.dag-given,.dag-info p { line-height:1.5; color:var(--soft) }
+.dag-none { padding:1rem .65rem }
+.dag-given { padding:0 .45rem .55rem; max-height:33%; overflow:auto; flex-shrink:0 }
+.dag-given button { padding:.4rem .55rem; max-width:100%; white-space:normal; overflow-wrap:anywhere; font-size:1.13rem }
+.dag-given button[aria-pressed=true] { color:var(--gold); text-decoration:underline; text-underline-offset:.25em }
+.dag-info { position:absolute; inset:-1rem 0 -1rem -1rem; min-height:18rem; background:var(--bg); overflow:auto; padding:.3rem 1.25rem; overscroll-behavior:contain }
+.dag-info-title { justify-content:space-between }
+.dag-info p { font-size:1.02rem; margin:.6rem 0 }
+.dag-info .dag-method { color:var(--teal) }
+.dag-dialog { margin:0; position:fixed; inset:0; padding:0; background:var(--bg); border:none; width:100vw; height:100dvh; max-width:none; max-height:none; overflow-x:clip }
+html:has(.dag-dialog[open]) { overflow:hidden }
+.dag-dialog .dag-editor { --plot-h:calc(100dvh - 7rem); padding:1.3rem 4%; height:100%; justify-content:center }
+.dag-dialog .dag-body { grid-template-columns:minmax(0,1fr) min(26vw,24rem) }
+.dag-dialog .dag-tools { align-self:center }
+@container (max-width:800px) {
+  .dag-body { grid-template-columns:minmax(0,1fr) 16rem; gap:2.5% }
+  .dag-editor { --unit:2.48rem }
+  .dag-tools { gap:.15rem .4rem }
+  .dag-tools .dag-grip { margin-right:0 }
+  .dag-tools .dag-draw { gap:.19rem }
+}
+@container (max-width:655px) {
+  .dag-body,.dag-dialog .dag-body { display:contents }
+  .dag-editor,.dag-dialog .dag-editor { flex-direction:column; height:auto; --unit:2.65rem }
+  .dag-plot { order:-1; height:clamp(245px,32svh,350px) }
+  .dag-dialog .dag-plot { height:max(270px,calc(100svh - 26rem)) }
+  .dag-tools { margin:0 auto; justify-content:center; gap:.28rem .5rem }
+  .dag-tools>div,.dag-tools .dag-draw { gap:0 }
+  .dag-analysis { padding-top:1.1rem; max-height:20rem; align-self:start }
+  .dag-results { display:flex; flex-wrap:wrap; align-content:start; gap:0 .45rem }
+  .dag-summary { margin:0 0 .25rem }
+  .dag-editor .dag-statement { display:inline-block; width:auto; padding:.42rem .45rem; font-size:1.46rem }
+  .dag-independent,.dag-bar { margin-inline:.55rem }
+  .dag-info { inset:0; min-height:16rem; padding:.45rem }
+  .dag-given { max-height:6rem }
+}
+@container (max-width:485px) {
+  .dag-editor { --unit:clamp(31px,9.35cqw,38px) }
+  .dag-tools { column-gap:.38rem }
+  .dag-tools .dag-zoom { order:4 }
+  .dag-tools .dag-history { order:3 }
+  .dag-tools .dag-actions { order:2 }
+  .dag-tools .dag-draw { gap:0 }
+  .dag-tools .dag-grip { margin-right:-.4rem }
+  .dag-tools .dag-zoom [data-icon=plus],.dag-tools .dag-zoom [data-icon=minus] { display:none }
+}
+@media (max-width:750px) {
+  #home .mast { grid-template-columns:minmax(0,1fr) }
+  .dag-switch { padding-top:0; gap:1.3rem }
+}
+@media print { #dag-lab,.dag-dialog,.dag-switch { display:none!important } }
