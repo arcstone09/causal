@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="243" viewBox="0 0 516 243" role="img" aria-labelledby="t d"><title id="t">Path Cancellation</title><desc id="d">두 경로의 계수 곱은 각각 1과 −1이다.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<line x1="64.59" y1="113.63" x2="228.99" y2="48.49" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="238.48,44.74 230.91,53.33 227.08,43.66"/>
+<line x1="64.59" y1="128.37" x2="228.99" y2="193.51" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="238.48,197.26 227.08,198.34 230.91,188.67"/>
+<line x1="276.59" y1="44.37" x2="440.99" y2="109.51" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="450.48,113.26 439.08,114.34 442.91,104.67"/>
+<line x1="276.59" y1="197.63" x2="440.99" y2="132.49" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="450.48,128.74 442.91,137.33 439.08,127.66"/>
+<circle cx="46" cy="121" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="46" y="127" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">A</text>
+<circle cx="258" cy="37" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="258" y="43" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">B</text>
+<circle cx="258" cy="205" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="258" y="211" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">C</text>
+<circle cx="470" cy="121" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="470" y="127" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">D</text>
+<text x="152" y="65" font-weight="600" fill="#51677c" font-size="18" text-anchor="middle">+1</text>
+<text x="364" y="65" font-weight="600" fill="#51677c" font-size="18" text-anchor="middle">+1</text>
+<text x="152" y="191" font-weight="600" fill="#51677c" font-size="18" text-anchor="middle">+1</text>
+<text x="364" y="191" font-weight="600" fill="#c25621" font-size="18" text-anchor="middle">−1</text>
+</g></svg>

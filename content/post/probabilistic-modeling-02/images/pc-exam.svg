@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="453" viewBox="0 0 640 453" role="img" aria-labelledby="t d"><title id="t">PC 알고리즘의 단계</title><desc id="d">완전 그래프에서 세 간선을 제거하고 V-structure와 Meek R1에 의해 세 방향이 결정된다.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<text x="108" y="37" font-weight="600" fill="#162b43" font-size="17" text-anchor="middle">완전 그래프</text>
+<line x1="43.18" y1="76.73" x2="86.04" y2="111.63" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="43.18" y1="169.27" x2="86.04" y2="134.37" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="117.0" y1="123.0" x2="170.0" y2="123.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="30.0" y1="83.0" x2="30.0" y2="162.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="45.99" y1="71.77" x2="171.07" y2="116.89" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="45.99" y1="174.23" x2="171.07" y2="129.11" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="30" cy="66" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="30" y="72" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">A</text>
+<circle cx="30" cy="180" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="30" y="186" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">B</text>
+<circle cx="100" cy="123" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="100" y="129" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">C</text>
+<circle cx="188" cy="123" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="188" y="129" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">D</text>
+<text x="319" y="37" font-weight="600" fill="#162b43" font-size="17" text-anchor="middle">주변 독립성 검사</text>
+<line x1="213" y1="20" x2="213" y2="207" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="254.18" y1="76.73" x2="297.04" y2="111.63" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="254.18" y1="169.27" x2="297.04" y2="134.37" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="328.0" y1="123.0" x2="381.0" y2="123.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="256.99" y1="71.77" x2="382.07" y2="116.89" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="256.99" y1="174.23" x2="382.07" y2="129.11" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="241" cy="66" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="241" y="72" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">A</text>
+<circle cx="241" cy="180" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="241" y="186" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">B</text>
+<circle cx="311" cy="123" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="311" y="129" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">C</text>
+<circle cx="399" cy="123" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="399" y="129" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">D</text>
+<text x="530" y="37" font-weight="600" fill="#162b43" font-size="17" text-anchor="middle">조건부 독립성 검사</text>
+<line x1="424" y1="20" x2="424" y2="207" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="465.18" y1="76.73" x2="508.04" y2="111.63" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="465.18" y1="169.27" x2="508.04" y2="134.37" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="539.0" y1="123.0" x2="592.0" y2="123.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="452" cy="66" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="452" y="72" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">A</text>
+<circle cx="452" cy="180" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="452" y="186" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">B</text>
+<circle cx="522" cy="123" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="522" y="129" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">C</text>
+<circle cx="610" cy="123" r="16" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="610" y="129" font-weight="700" fill="#162b43" font-size="17" text-anchor="middle">D</text>
+<text x="160" y="256" font-weight="600" fill="#162b43" font-size="19" text-anchor="middle">V-structure</text>
+<line x1="71.07" y1="304.13" x2="121.45" y2="335.89" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="130.08,341.33 118.68,340.29 124.23,331.50"/>
+<line x1="71.07" y1="399.87" x2="121.45" y2="368.11" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="130.08,362.67 124.23,372.50 118.68,363.71"/>
+<line x1="166.0" y1="352.0" x2="245.0" y2="352.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="55" cy="294" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="55" y="300" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">A</text>
+<circle cx="55" cy="410" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="55" y="416" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">B</text>
+<circle cx="147" cy="352" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="147" y="358" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">C</text>
+<circle cx="265" cy="352" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="265" y="358" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">D</text>
+<text x="479" y="256" font-weight="600" fill="#162b43" font-size="19" text-anchor="middle">Meek R1</text>
+<line x1="390.07" y1="304.13" x2="440.45" y2="335.89" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="449.08,341.33 437.68,340.29 443.23,331.50"/>
+<line x1="390.07" y1="399.87" x2="440.45" y2="368.11" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="449.08,362.67 443.23,372.50 437.68,363.71"/>
+<line x1="485.0" y1="352.0" x2="553.8" y2="352.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="564.00,352.00 553.80,357.20 553.80,346.80"/>
+<circle cx="374" cy="294" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="374" y="300" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">A</text>
+<circle cx="374" cy="410" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="374" y="416" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">B</text>
+<circle cx="466" cy="352" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="466" y="358" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">C</text>
+<circle cx="584" cy="352" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="584" y="358" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">D</text>
+<line x1="18" y1="221" x2="622" y2="221" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="307" y1="352" x2="332" y2="352" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="324" y1="345" x2="332" y2="352" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="324" y1="359" x2="332" y2="352" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+</g></svg>

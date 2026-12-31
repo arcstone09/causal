@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="138" viewBox="0 0 684 138" role="img" aria-labelledby="t d"><title id="t">Three roles for the middle node</title><desc id="d">In the three paths, M is an intermediate node in a chain, a common parent in a fork, and a common child in a collider.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<text x="114" y="35" font-weight="600" fill="#162b43" font-size="19" text-anchor="middle">Chain</text>
+<line x1="57.0" y1="87.0" x2="84.8" y2="87.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="95.00,87.00 84.80,92.20 84.80,81.80"/>
+<line x1="132.0" y1="87.0" x2="159.8" y2="87.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="170.00,87.00 159.80,92.20 159.80,81.80"/>
+<circle cx="39" cy="87" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="39" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="114" cy="87" r="17" fill="#e5f7f3" stroke="#008C80" stroke-width="2.1"/>
+<text x="114" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">M</text>
+<circle cx="189" cy="87" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="189" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+<text x="342" y="35" font-weight="600" fill="#162b43" font-size="19" text-anchor="middle">Fork</text>
+<line x1="228" y1="20" x2="228" y2="118" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="324.0" y1="87.0" x2="296.2" y2="87.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="286.00,87.00 296.20,81.80 296.20,92.20"/>
+<line x1="360.0" y1="87.0" x2="387.8" y2="87.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="398.00,87.00 387.80,92.20 387.80,81.80"/>
+<circle cx="267" cy="87" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="267" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="342" cy="87" r="17" fill="#e5f7f3" stroke="#008C80" stroke-width="2.1"/>
+<text x="342" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">M</text>
+<circle cx="417" cy="87" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="417" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+<text x="570" y="35" font-weight="600" fill="#162b43" font-size="19" text-anchor="middle">Collider</text>
+<line x1="456" y1="20" x2="456" y2="118" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="513.0" y1="87.0" x2="540.8" y2="87.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="551.00,87.00 540.80,92.20 540.80,81.80"/>
+<line x1="627.0" y1="87.0" x2="599.2" y2="87.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="589.00,87.00 599.20,81.80 599.20,92.20"/>
+<circle cx="495" cy="87" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="495" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="570" cy="87" r="17" fill="#e5f7f3" stroke="#008C80" stroke-width="2.1"/>
+<text x="570" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">M</text>
+<circle cx="645" cy="87" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="645" y="93" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+</g></svg>

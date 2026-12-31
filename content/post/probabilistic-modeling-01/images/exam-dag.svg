@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="222" viewBox="0 0 620 222" role="img" aria-labelledby="t d"><title id="t">시험 전형의 확률모형</title><desc id="d">공부량과 배정받은 시험지가 점수에, 점수가 합격 여부에 연결된다.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<line x1="96.18" y1="38.94" x2="250.03" y2="82.04" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="259.85,84.79 248.63,87.05 251.43,77.04"/>
+<line x1="96.18" y1="143.06" x2="250.03" y2="99.96" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="259.85,97.21 251.43,104.96 248.63,94.95"/>
+<line x1="304.0" y1="91.0" x2="511.8" y2="91.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="522.00,91.00 511.80,96.20 511.80,85.80"/>
+<circle cx="75" cy="33" r="21" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="75" y="39" font-weight="700" fill="#162b43" font-size="22" text-anchor="middle">A</text>
+<circle cx="75" cy="149" r="21" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="75" y="155" font-weight="700" fill="#162b43" font-size="22" text-anchor="middle">B</text>
+<circle cx="282" cy="91" r="21" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="282" y="97" font-weight="700" fill="#162b43" font-size="22" text-anchor="middle">C</text>
+<circle cx="545" cy="91" r="21" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="545" y="97" font-weight="700" fill="#162b43" font-size="22" text-anchor="middle">D</text>
+<text x="75" y="83" font-weight="600" fill="#162b43" font-size="18" text-anchor="middle">공부량</text>
+<text x="75" y="199" font-weight="600" fill="#162b43" font-size="18" text-anchor="middle">시험지 종류</text>
+<text x="282" y="141" font-weight="600" fill="#162b43" font-size="18" text-anchor="middle">시험 점수</text>
+<text x="545" y="141" font-weight="600" fill="#162b43" font-size="18" text-anchor="middle">합격 여부</text>
+</g></svg>

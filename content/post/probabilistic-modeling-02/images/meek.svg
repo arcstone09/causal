@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594" height="508" viewBox="0 0 594 508" role="img" aria-labelledby="t d"><title id="t">Meek Rules</title><desc id="d">각 규칙에 따라 새롭게 결정되는 방향을 오른쪽에 표시했다.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<text x="177" y="34" font-weight="600" fill="#162b43" font-size="18" text-anchor="middle">방향 결정 전</text>
+<text x="455" y="34" font-weight="600" fill="#162b43" font-size="18" text-anchor="middle">방향 결정 후</text>
+<line x1="20" y1="51" x2="574" y2="51" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<text x="37" y="114" font-weight="700" fill="#51677c" font-size="18" text-anchor="middle">R1</text>
+<line x1="302" y1="108" x2="327" y2="108" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="319" y1="101" x2="327" y2="108" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="319" y1="115" x2="327" y2="108" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="107.0" y1="108.0" x2="147.8" y2="108.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="158.00,108.00 147.80,113.20 147.80,102.80"/>
+<line x1="195.0" y1="108.0" x2="246.0" y2="108.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="89" cy="108" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="89" y="114" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">A</text>
+<circle cx="177" cy="108" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="177" y="114" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">B</text>
+<circle cx="265" cy="108" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="265" y="114" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">C</text>
+<line x1="385.0" y1="108.0" x2="425.8" y2="108.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="436.00,108.00 425.80,113.20 425.80,102.80"/>
+<line x1="473.0" y1="108.0" x2="513.8" y2="108.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="524.00,108.00 513.80,113.20 513.80,102.80"/>
+<circle cx="367" cy="108" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="367" y="114" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">A</text>
+<circle cx="455" cy="108" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="455" y="114" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">B</text>
+<circle cx="543" cy="108" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="543" y="114" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">C</text>
+<line x1="20" y1="161" x2="574" y2="161" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<text x="37" y="245" font-weight="700" fill="#51677c" font-size="18" text-anchor="middle">R2</text>
+<line x1="302" y1="239" x2="327" y2="239" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="319" y1="232" x2="327" y2="239" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="319" y1="246" x2="327" y2="239" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="102.78" y1="261.42" x2="154.65" y2="217.79" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="162.46,211.23 158.00,221.77 151.30,213.81"/>
+<line x1="190.78" y1="210.58" x2="242.65" y2="254.21" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="250.46,260.77 239.30,258.19 246.00,250.23"/>
+<line x1="107.0" y1="273.0" x2="246.0" y2="273.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="89" cy="273" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="89" y="279" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">A</text>
+<circle cx="265" cy="273" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="265" y="279" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">B</text>
+<circle cx="177" cy="199" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="177" y="205" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">C</text>
+<line x1="380.78" y1="261.42" x2="432.65" y2="217.79" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="440.46,211.23 436.00,221.77 429.30,213.81"/>
+<line x1="468.78" y1="210.58" x2="520.65" y2="254.21" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="528.46,260.77 517.30,258.19 524.00,250.23"/>
+<line x1="385.0" y1="273.0" x2="513.8" y2="273.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="524.00,273.00 513.80,278.20 513.80,267.80"/>
+<circle cx="367" cy="273" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="367" y="279" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">A</text>
+<circle cx="543" cy="273" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="543" y="279" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">B</text>
+<circle cx="455" cy="199" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="455" y="205" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">C</text>
+<line x1="20" y1="313" x2="574" y2="313" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<text x="37" y="409" font-weight="700" fill="#51677c" font-size="18" text-anchor="middle">R3</text>
+<line x1="302" y1="403" x2="327" y2="403" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="319" y1="396" x2="327" y2="403" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="319" y1="410" x2="327" y2="403" stroke="#51677c" stroke-width="2" stroke-linecap="round"/>
+<line x1="104.11" y1="393.21" x2="161.05" y2="356.33" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="104.11" y1="412.79" x2="161.05" y2="449.67" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="192.11" y1="355.79" x2="240.49" y2="387.13" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="249.05,392.67 237.67,391.49 243.32,382.76"/>
+<line x1="192.11" y1="450.21" x2="240.49" y2="418.87" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="249.05,413.33 243.32,423.24 237.67,414.51"/>
+<line x1="107.0" y1="403.0" x2="246.0" y2="403.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="89" cy="403" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="89" y="409" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">A</text>
+<circle cx="265" cy="403" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="265" y="409" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">B</text>
+<circle cx="177" cy="346" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="177" y="352" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">C</text>
+<circle cx="177" cy="460" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="177" y="466" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">D</text>
+<line x1="382.11" y1="393.21" x2="439.05" y2="356.33" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="382.11" y1="412.79" x2="439.05" y2="449.67" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="470.11" y1="355.79" x2="518.49" y2="387.13" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="527.05,392.67 515.67,391.49 521.32,382.76"/>
+<line x1="470.11" y1="450.21" x2="518.49" y2="418.87" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="527.05,413.33 521.32,423.24 515.67,414.51"/>
+<line x1="385.0" y1="403.0" x2="513.8" y2="403.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="524.00,403.00 513.80,408.20 513.80,397.80"/>
+<circle cx="367" cy="403" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="367" y="409" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">A</text>
+<circle cx="543" cy="403" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="543" y="409" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">B</text>
+<circle cx="455" cy="346" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="455" y="352" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">C</text>
+<circle cx="455" cy="460" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="455" y="466" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">D</text>
+</g></svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="654" height="224" viewBox="0 0 654 224" role="img" aria-labelledby="t d"><title id="t">Two DAGs and their CPDAG</title><desc id="d">Two DAGs agree on the arrows from A and C into B and differ only on the edge between C and D. Their CPDAG leaves just that edge undirected.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<text x="33" y="50" font-weight="650" fill="#162b43" font-size="18" text-anchor="start">DAG 1</text>
+<line x1="187.0" y1="44.0" x2="278.8" y2="44.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="289.00,44.00 278.80,49.20 278.80,38.80"/>
+<line x1="431.0" y1="44.0" x2="339.2" y2="44.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="329.00,44.00 339.20,38.80 339.20,49.20"/>
+<line x1="469.0" y1="44.0" x2="560.8" y2="44.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="571.00,44.00 560.80,49.20 560.80,38.80"/>
+<circle cx="168" cy="44" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="168" y="50" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">A</text>
+<circle cx="309" cy="44" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="309" y="50" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">B</text>
+<circle cx="450" cy="44" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="450" y="50" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">C</text>
+<circle cx="591" cy="44" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="591" y="50" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">D</text>
+<text x="33" y="118" font-weight="650" fill="#162b43" font-size="18" text-anchor="start">DAG 2</text>
+<line x1="187.0" y1="112.0" x2="278.8" y2="112.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="289.00,112.00 278.80,117.20 278.80,106.80"/>
+<line x1="431.0" y1="112.0" x2="339.2" y2="112.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="329.00,112.00 339.20,106.80 339.20,117.20"/>
+<line x1="572.0" y1="112.0" x2="480.2" y2="112.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<polygon fill="#008C80" points="470.00,112.00 480.20,106.80 480.20,117.20"/>
+<circle cx="168" cy="112" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="168" y="118" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">A</text>
+<circle cx="309" cy="112" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="309" y="118" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">B</text>
+<circle cx="450" cy="112" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="450" y="118" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">C</text>
+<circle cx="591" cy="112" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="591" y="118" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">D</text>
+<text x="33" y="186" font-weight="650" fill="#162b43" font-size="18" text-anchor="start">CPDAG</text>
+<line x1="187.0" y1="180.0" x2="278.8" y2="180.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="289.00,180.00 278.80,185.20 278.80,174.80"/>
+<line x1="431.0" y1="180.0" x2="339.2" y2="180.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="329.00,180.00 339.20,174.80 339.20,185.20"/>
+<line x1="469.0" y1="180.0" x2="571.0" y2="180.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="168" cy="180" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="168" y="186" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">A</text>
+<circle cx="309" cy="180" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="309" y="186" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">B</text>
+<circle cx="450" cy="180" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="450" y="186" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">C</text>
+<circle cx="591" cy="180" r="18" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="591" y="186" font-weight="700" fill="#162b43" font-size="19" text-anchor="middle">D</text>
+</g></svg>

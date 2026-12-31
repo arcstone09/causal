@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="542" height="200" viewBox="0 0 542 200" role="img" aria-labelledby="t d"><title id="t">두 Maximal Clique</title><desc id="d">A, B, C로 이루어진 삼각형과 C, D를 잇는 간선이 C를 공유한다.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<path d="M57 35 L245 100 L57 165 Z" fill="#eaf1fb"/><path d="M245 100 H485" stroke="#d7f3ed" stroke-width="20" stroke-linecap="round"/>
+<line x1="75.9" y1="41.54" x2="225.15" y2="93.14" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="75.9" y1="158.46" x2="225.15" y2="106.86" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<line x1="265.0" y1="100.0" x2="464.0" y2="100.0" stroke="#008C80" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="57.0" y1="55.0" x2="57.0" y2="144.0" stroke="#879cb3" stroke-width="2.45" stroke-linecap="round"/>
+<circle cx="57" cy="35" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="57" y="41" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">A</text>
+<circle cx="57" cy="165" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="57" y="171" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">B</text>
+<circle cx="245" cy="100" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="245" y="106" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">C</text>
+<circle cx="485" cy="100" r="19" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="485" y="106" font-weight="700" fill="#162b43" font-size="20" text-anchor="middle">D</text>
+<text x="112" y="107" font-weight="600" fill="#51677c" font-size="17" text-anchor="middle">ABC</text>
+<text x="367" y="74" font-weight="600" fill="#008C80" font-size="17" text-anchor="middle">CD</text>
+</g></svg>

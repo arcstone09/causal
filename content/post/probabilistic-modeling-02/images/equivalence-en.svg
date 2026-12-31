@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="254" viewBox="0 0 632 254" role="img" aria-labelledby="t d"><title id="t">Two Markov equivalence classes</title><desc id="d">The three paths with a non-collider at Y belong to one equivalence class. The path with two arrows pointing into Y belongs to another.</desc><rect width="100%" height="100%" fill="#fcfdff" rx="12"/><g font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, Arial, sans-serif">
+<text x="159" y="32" font-weight="600" fill="#008C80" font-size="19" text-anchor="middle">MEC 1</text>
+<text x="473" y="32" font-weight="600" fill="#162b43" font-size="19" text-anchor="middle">MEC 2</text>
+<line x1="316" y1="17" x2="316" y2="237" stroke="#dbe4ee" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="70.0" y1="73.0" x2="129.8" y2="73.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="140.00,73.00 129.80,78.20 129.80,67.80"/>
+<line x1="177.0" y1="73.0" x2="236.8" y2="73.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="247.00,73.00 236.80,78.20 236.80,67.80"/>
+<circle cx="52" cy="73" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="52" y="79" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="159" cy="73" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="159" y="79" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+<circle cx="266" cy="73" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="266" y="79" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Z</text>
+<line x1="141.0" y1="140.0" x2="81.2" y2="140.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="71.00,140.00 81.20,134.80 81.20,145.20"/>
+<line x1="177.0" y1="140.0" x2="236.8" y2="140.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="247.00,140.00 236.80,145.20 236.80,134.80"/>
+<circle cx="52" cy="140" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="52" y="146" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="159" cy="140" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="159" y="146" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+<circle cx="266" cy="140" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="266" y="146" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Z</text>
+<line x1="141.0" y1="207.0" x2="81.2" y2="207.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="71.00,207.00 81.20,201.80 81.20,212.20"/>
+<line x1="248.0" y1="207.0" x2="188.2" y2="207.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="178.00,207.00 188.20,201.80 188.20,212.20"/>
+<circle cx="52" cy="207" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="52" y="213" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="159" cy="207" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="159" y="213" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+<circle cx="266" cy="207" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="266" y="213" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Z</text>
+<line x1="384.0" y1="140.0" x2="443.8" y2="140.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="454.00,140.00 443.80,145.20 443.80,134.80"/>
+<line x1="562.0" y1="140.0" x2="502.2" y2="140.0" stroke="#45566f" stroke-width="2.45" stroke-linecap="round"/>
+<polygon fill="#45566f" points="492.00,140.00 502.20,134.80 502.20,145.20"/>
+<circle cx="366" cy="140" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="366" y="146" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">X</text>
+<circle cx="473" cy="140" r="17" fill="#e5f7f3" stroke="#008C80" stroke-width="2.1"/>
+<text x="473" y="146" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Y</text>
+<circle cx="580" cy="140" r="17" fill="#ecf3ff" stroke="#3976CB" stroke-width="2.1"/>
+<text x="580" y="146" font-weight="700" fill="#162b43" font-size="18" text-anchor="middle">Z</text>
+</g></svg>
