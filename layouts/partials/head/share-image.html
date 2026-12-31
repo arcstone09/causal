@@ -1,0 +1,24 @@
+{{- /* Render a wide social preview without cropping the square article cover. */ -}}
+{{- $source := . -}}
+{{- if not (.Resources.GetMatch "cover.*") -}}
+  {{- with site.Params.socialCoverPost -}}
+    {{- with site.GetPage . }}{{ $source = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $card := dict -}}
+{{- with $source.Resources.GetMatch "cover.*" -}}
+  {{- if in (slice "webp" "png" "jpeg" "gif" "avif") .MediaType.SubType -}}
+    {{- $img := .Fit "1200x630" -}}
+    {{- $dx := sub 1200 $img.Width -}}
+    {{- $dy := sub 630 $img.Height -}}
+    {{- $left := div $dx 2 -}}
+    {{- $top := div $dy 2 -}}
+    {{- $padding := images.Padding $top (sub $dx $left) (sub $dy $top) $left "#090909" -}}
+    {{- $wide := $img.Filter $padding (images.Process "jpg q90") -}}
+    {{- $card = dict "url" $wide.Permalink "width" $wide.Width "height" $wide.Height
+          "alt" (or $source.Params.coverAlt $source.Title) "original" .Permalink -}}
+  {{- else -}}
+    {{- $card = dict "url" .Permalink "alt" (or $source.Params.coverAlt $source.Title) "original" .Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $card -}}

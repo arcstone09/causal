@@ -56,6 +56,11 @@ class Inspect(HTMLParser):
         a = dict(values)
         if a.get("id"):
             ids[self.file].add(a["id"])
+        if tag == "meta" and (a.get("property") or a.get("name")) in ("og:image", "twitter:image"):
+            image = a.get("content", "")
+            if not urlsplit(image).netloc:
+                errors.add(f"{self.file}: sharing image needs an absolute URL")
+            check_url(self.file, image, True)
         if "data-genre" in a:
             listings[self.file] += 1
             if a["data-genre"] not in ("review", "research", "study"):

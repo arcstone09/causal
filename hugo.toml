@@ -68,6 +68,7 @@ ignoreFiles = ['\.bak$', '\.tmp$', '(^|/)\.', '~$']
 # END EN PRESET
 
 [params]
+  socialCoverPost = '/post/graphical-model-01' # 홈과 표지 없는 페이지의 기본 공유 이미지
   unifiedFooter = true
   copyright = '© arcstone09'
   disableFootBar = false

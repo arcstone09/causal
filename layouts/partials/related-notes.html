@@ -1,0 +1,22 @@
+{{- /* Prefer this series, then shared topics. A term only contains pages in this language. */ -}}
+{{- $links := slice -}}
+{{- range slice "series" "tags" -}}
+  {{- range $.GetTerms . -}}
+    {{- range .RegularPages.ByDate.Reverse -}}
+      {{- if ge (len $links) 3 }}{{ break }}{{ end -}}
+      {{- if and (eq .Type "post") (ne .RelPermalink $.RelPermalink) (not .Draft) (not .Params.example) (not (in $links .)) -}}
+        {{- $links = $links | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $links }}
+<nav class="related-notes" aria-labelledby="related-heading" data-pagefind-ignore>
+  <h2 id="related-heading">{{ if eq site.Language.Lang "ko" }}관련 글{{ else }}Related articles{{ end }}</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

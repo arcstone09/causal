@@ -1,11 +1,12 @@
 ---
-title: "Graphical Models at a Glance"
+title: "그래프 모형과 인과추론 한눈에 보기"
 short: "A Bird's-Eye View"
 date: "2026-12-31"
 genre: study
 tags: ["Graphical Model", "Causal Inference"]
 series: ["Graphical Model"]
-description: ""
+description: "DAG의 화살표는 언제 인과관계를 뜻할까? 비와 우산의 예로 관측과 개입의 차이를 짚고, 베이지안 네트워크와 LiNGAM으로 그래프 모형의 네 가지 연구 주제를 살펴본다."
+coverAlt: "격자, 점, 등고선과 반투명한 면으로 표현한 두 봉우리의 확률 곡면"
 draft: false
 toc: true
 typora-copy-images-to: ./images

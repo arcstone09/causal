@@ -5,7 +5,8 @@ date: "2026-12-31"
 genre: study
 tags: ["Graphical Model", "Causal Inference"]
 series: ["Graphical Model"]
-description: ""
+description: "When does an arrow in a DAG mean causation? Explore modeling, learning, inference and statistical theory through Bayesian networks and LiNGAM."
+coverAlt: "A two-peaked probability surface shown as a grid, a point cloud, contours and a translucent sheet"
 draft: false
 toc: true
 typora-copy-images-to: ./images

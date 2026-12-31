@@ -1,0 +1,73 @@
+{{- $article := and .IsPage (eq .Type "post") -}}
+{{- $author := or .Params.author site.Params.author.name -}}
+{{- $label := .Title -}}
+{{- if eq .Kind "taxonomy" -}}
+  {{- $label = i18n .Data.Plural -}}
+{{- else if eq .Kind "term" -}}
+  {{- $label = printf "%s · %s" .Title (i18n .Data.Plural) -}}
+{{- end -}}
+{{- $title := cond .IsHome site.Title (printf "%s | %s" $label site.Title) | plainify -}}
+{{- $desc := .Description -}}
+{{- if .IsHome -}}
+  {{- $desc = site.Params.description -}}
+{{- else if and .IsPage (not $desc) -}}
+  {{- $desc = or .Params.subtitle (replaceRE "(?is)<h[1-6][^>]*>.*?</h[1-6]>" "" .Summary | plainify | htmlUnescape) -}}
+{{- else if and (not .IsPage) (not $desc) -}}
+  {{- $desc = printf "%s · %s" $label site.Params.description -}}
+{{- end -}}
+{{- $desc = or $desc site.Params.description | replaceRE "\\s+" " " | strings.TrimSpace | truncate 180 -}}
+{{- $card := partial "head/share-image.html" . -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="author" content="{{ $author }}">
+<meta name="description" content="{{ $desc }}">
+{{ with or .Params.keywords .Params.tags }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+{{ if .Draft }}<meta name="robots" content="noindex">{{ else }}<meta name="robots" content="max-image-preview:large">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated }}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" title="{{ .Language.Label }}">
+    {{- if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+    {{- end }}
+  {{- end }}
+{{- end }}
+<meta property="og:type" content="{{ if $article }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace .Language.Locale "-" "_" }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{- end }}
+<meta name="twitter:card" content="{{ if $card }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with $card }}
+<meta property="og:image" content="{{ .url }}">
+<meta property="og:image:alt" content="{{ .alt }}">
+{{- if .width }}
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{{ .width }}">
+<meta property="og:image:height" content="{{ .height }}">
+{{- end }}
+<meta name="twitter:image" content="{{ .url }}">
+<meta name="twitter:image:alt" content="{{ .alt }}">
+{{- end }}
+{{- if $article }}
+  {{- $iso := "2006-01-02T15:04:05Z07:00" }}
+  {{- $published := .PublishDate.Format $iso }}
+  {{- $modified := .Lastmod.Format $iso }}
+<meta property="article:published_time" content="{{ $published }}">
+<meta property="article:modified_time" content="{{ $modified }}">
+  {{- range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
+  {{- $data := dict "@context" "https://schema.org" "@type" "BlogPosting"
+    "headline" .Title "description" $desc "mainEntityOfPage" .Permalink "url" .Permalink
+    "datePublished" $published "dateModified" $modified "inLanguage" .Language.Lang
+    "author" (dict "@type" "Person" "name" $author "url" (absLangURL "about/")) -}}
+  {{- with $card }}{{ $data = merge $data (dict "image" (slice .original .url | uniq)) }}{{ end }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- end }}
+{{ partial "fediverse/meta.html" . }}

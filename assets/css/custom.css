@@ -165,6 +165,11 @@ body #main-article{margin:3.1rem auto 1rem;width:min(90%,54rem);padding:0}
 #content .highlight pre{padding:1.25rem;line-height:1.65;text-align:left;font:1rem/1.7 var(--tt)}
 #content pre code{font:inherit;white-space:pre}
 #main-article .endnote{margin:3rem 0 1rem;padding:1.1rem 0;border-top:1px solid var(--rule);font:1rem var(--sf)}
+#main-article .related-notes { margin: 2.5rem 0 0; border-top: 1px solid var(--rule); padding-top: 1.2rem; font: 400 1.12rem/1.5 var(--sf) }
+#main-article .related-notes h2 { margin: 0 0 .55rem; padding: 0; font: 550 1rem/1.45 var(--sf); color: var(--soft); letter-spacing: 0; text-transform: none }
+.related-notes ul { margin: 0; padding: 0; list-style: none }
+.related-notes li { margin: .4rem 0; padding: 0 }
+.related-notes a { color: var(--ac); overflow-wrap: anywhere }
 #main-footer {
   width: min(90%,var(--max-width));
   margin: 2.4rem auto 2rem;
@@ -572,6 +577,7 @@ body[data-scheme=dark] #content .text-ink { color: color-mix(in srgb, var(--ink)
     align-items: start;
   }
   .with-toc > :not(.article-toc) { grid-column: 2; min-width: 0 }
+  body #main-article.with-toc:has(.related-notes) { grid-template-rows: repeat(5,auto) }
   .article-toc {
     grid-area: 1 / 1 / -1 / 2;
     top: calc(var(--vhead) + 1.45rem);

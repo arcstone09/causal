@@ -40,6 +40,7 @@
             {{- end }}
         </section>
         {{- if $isPost }}
+            {{ partial "related-notes.html" . }}
             {{ if .Store.Get "community" }}{{ partial "discussion.html" . }}{{ end }}
             <div class="endnote">{{ with site.GetPage "/post" }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}</div>
         {{- end }}
