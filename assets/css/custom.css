@@ -229,6 +229,23 @@ body>main#home #top{padding-inline:0}
 .note-row time{font:normal 1.21rem/1.3 var(--tt);letter-spacing:.04em}
 .note-info{flex:1;min-width:0}
 .note-line{display:flex;align-items:baseline;gap:.9rem;margin-bottom:.15rem}
+.note-line:has(.note-series) { --series-gap: .75rem; column-gap: var(--series-gap) }
+.note-line .note-series {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: var(--series-gap, .75rem);
+  font: italic 1.18rem/1.25 var(--rm);
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.note-series::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .2em;
+  height: .86em;
+  border-inline-start: 1px solid color-mix(in srgb,var(--fg) 38%,var(--bg));
+}
 .note-row h3{font:400 var(--normalsize)/1.414 var(--sf);margin:0;padding:0;text-transform:none;letter-spacing:normal}
 .note-row h3 a{color:var(--ac)}
 :lang(ko) .note-row h3{font:400 1.48rem/1.35 var(--rm);letter-spacing:0}
@@ -293,6 +310,9 @@ body:has(>aside.has-crsl) .subject-column{margin-top:2rem}
   #content .equation{font-size:clamp(.94rem,3.62vw,1.06rem)}
 }
 @media(max-width:360px){
+ .feed-row:has(.note-series) { gap: .5rem }
+ .feed-row .note-line:has(.note-series) { --series-gap: .5rem }
+ .feed-row .note-series { font-size: 1.04rem }
  .graph-keys{gap:.48rem;font-size:.83rem}
  .graph-keys span{gap:.26em}
  .zoom-buttons button{width:1.65rem}

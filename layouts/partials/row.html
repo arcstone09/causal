@@ -5,6 +5,11 @@
   <div class="note-info">
     <div class="note-line">
       {{ partial "genre.html" . }}
+      {{- if page.IsHome }}
+        {{- range first 1 (.GetTerms "series") }}
+          <a class="note-series" href="{{ .RelPermalink }}" aria-label="{{ i18n "series" 1 }} · {{ .Title }}">{{ .Title }}</a>
+        {{- end }}
+      {{- end }}
       {{ if .Params.example }}<small class="sample">{{ if $ko }}예시{{ else }}Sample{{ end }}</small>{{ end }}
       {{ if .Draft }}<small>{{ if $ko }}초안{{ else }}Draft{{ end }}</small>{{ end }}
     </div>
